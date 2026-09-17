@@ -1,0 +1,19 @@
+== (S) System
+
+ifdef::env-draft[]
+NOTE: _The System book refines the Goals one by focusing on more detailed requirements. It describes the system itself: its components, its functionality, and the criteria by which an implementation will be judged satisfactory._ <<BM22>>
+endif::[]
+
+include::control.adoc[]
+
+include::S1.adoc[]
+
+include::S2.adoc[]
+
+include::S3.adoc[]
+
+include::S4.adoc[]
+
+include::S5.adoc[]
+
+include::S6.adoc[]
