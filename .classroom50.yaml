@@ -1,0 +1,12 @@
+schema: "classroom50/repo-config/v1"
+classroom: "3ra3"
+assignment: "doty"
+owner:
+  username: "UzairKhan12112005"
+  id: 232909110
+  accepted_at: "2026-09-17T22:14:18Z"
+source:
+  owner: "3RA3-F26"
+  owner_id: 294257714
+  repo: "cas-handbook-req-template"
+  branch: "main"
