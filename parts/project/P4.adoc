@@ -1,8 +1,34 @@
-[#p4,reftext=P.4]
 === (P.4) Tasks and deliverables
 
-ifdef::env-draft[]
-TIP: _**This is the core of the Project book**. It details the individual tasks listed under <<p3>> and their expected outcomes. It define the project's main activities and the results they must produce, associated with the milestone dates defined in <<p3>>._  <<BM22>>
-endif::[]
+The following backlog breaks the four epics of Sprint 1 into user stories. Business value is rated from 1 to 5, where 5 is essential to the MVP, 3 is useful but not essential, and 1 has the lowest value. The technical estimate uses relative story points (1, 2, 3, 5, 8, and 13), where a larger number represents greater effort, complexity, or uncertainty. These are initial estimates and will be revised with the development team.
 
-{emptysec}
+.Sprint 1 backlog
+[cols="1,6,2,2",options="header"]
+|===
+|Epic |User story |Business value |Technical estimate
+|E1 |As an owner, I want to confirm Meeting mode and the suggested Ontario jurisdiction so that the correct rules are selected. |5 |3
+|E1 |As a participant, I want to give or refuse the required consent so that my choice is respected. |5 |5
+|E1 |As an owner, I want the device to receive a signed, expiring authorization only after consent is established. |5 |8
+|E1 |As a participant, I want Doty to refuse unauthorized recording and stop when the applicable consent is withdrawn. |5 |8
+|E2 |As an owner, I want to start, pause, resume, and stop with the button and see the correct status light. |5 |5
+|E2 |As an owner, I want encrypted offline recording on the prototype device so that a lost connection does not lose the capture. |5 |8
+|E2 |As an owner, I want the recording to transfer securely when the device and phone reconnect. |5 |5
+|E3 |As an owner, I want an English transcript with speaker labels and flagged uncertain passages so that I can review what was said. |5 |8
+|E3 |As an owner, I want a summary linked to the transcript so that I can verify key points and decisions. |5 |5
+|E3 |As an owner, I want a protected Doty Item stored in Canada, with playback, corrections, and the applicable retention rule. |5 |8
+|E3 |As a participant, I want my words removed on request, including derived content, and a deletion receipt issued. |5 |8
+|E4 |As an owner, I want to ask a question within one Doty Item and receive a grounded answer with links to supporting passages. |5 |8
+|E4 |As an owner, I want Doty to say when a question is unsupported rather than make up an answer. |5 |3
+|E3 |As an owner, I want a notification when a Doty Item is ready so that I know when to review it. |3 |2
+|===
+
+The estimated total for Sprint 1 is 84 story points. The notification story can be deferred if necessary, but the consent, privacy, capture, and evidence-based retrieval stories cannot be removed without changing the MVP. The estimate is a planning baseline rather than an established sprint velocity.
+
+==== Sprint 1 deliverables
+
+* *Epic 1:* A consent preparation workflow, reviewed Ontario Meeting-mode rule, signed authorization, and tests for missing consent, invalid authorization, and withdrawal.
+* *Epic 2:* A working hardware prototype with the specified button and light, encrypted offline capture, and secure transfer to the app.
+* *Epic 3:* A protected Doty Item with speaker-labelled transcript, grounded summary, review and correction, retention enforcement, participant deletion, and deletion receipt.
+* *Epic 4:* An interface for asking questions about one Doty Item, with supporting passage links and a response for unsupported questions.
+
+The MVP is delivered only after the four deliverables have been integrated and the QA team has verified that unauthorized captures cannot start, that data remains protected, and that deleted content cannot be retrieved. The product owner reviews the results with HammerCorp before the next sprint.
