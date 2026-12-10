@@ -1,8 +1,5 @@
 [#g2,reftext=G.2]
 === (G.2) Current situation
 
-ifdef::env-draft[]
-TIP: _Current state of processes to be addressed by the project and the resulting system. It describes the current situation, upon which the system is expected to improve_  <<BM22>>
-endif::[]
+Today, people in meetings, lectures, and professional appointments often have to choose between taking part in the conversation and taking notes. The notes they do take are usually incomplete, hard to read later, and rarely opened again, and they cannot be searched across weeks or months. Existing voice recorders and phone apps can capture audio, but the useful information stays buried in hours of sound. Newer AI note-takers, such as the Plaud products, add transcripts and summaries, but they leave it up to the user to get consent from the people being recorded. None of these products change their behavior based on whether they are in a meeting, a classroom, or a consulting room, or on the recording laws of the place they are used in. As a result, recording is often not allowed at all in the settings where an accurate record would matter most, such as legal and clinical appointments.
 
-{emptysec}
