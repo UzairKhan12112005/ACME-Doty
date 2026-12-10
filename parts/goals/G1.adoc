@@ -1,9 +1,5 @@
 [#g1,reftext=G.1]
 === (G.1) Context and Overall Objectives
 
-ifdef::env-draft[]
-TIP: _High-level view of the project: organizational context and reason for building a system. It explains why the project is needed, recalls the business context, and presents the general business objectives._  <<BM22>>
-endif::[]
-
-{emptysec}
+HammerCorp Inc. has asked ACME to design and develop ACME Doty, a product that records conversations and helps people remember them, for the North American market, starting in Ontario. Doty is made of three parts that work together. The first is a small device with one button and one status light that records conversations. The second is a companion app where the owner controls, reviews, and asks questions about their recordings. The third is a backend service that transcribes, summarizes, stores, and searches them. The overall objective is to let people be fully present in their conversations while Doty listens, understands, remembers, and retrieves what was said. Doty must do this in three very different settings: workplace meetings, lectures, and confidential clinical or legal sessions. Since Doty records everyone in the room and not only its owner, it must follow the consent and privacy rules of the setting and location it is used in, and it must refuse to record when it cannot do so legally.
 
