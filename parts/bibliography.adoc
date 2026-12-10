@@ -6,3 +6,5 @@
 * [[[doty-case]]] Mosser, S. (2026). _Case Study: The ACME Doty! product_. McMaster University, SFWRENG 3RA3, Fall 2026.
 * [[[assignment]]] Mosser, S. (2026). _Assignment: Software Requirement Specification_. McMaster University, SFWRENG 3RA3, Fall 2026.
 * [[[pipeda-principles]]] Office of the Privacy Commissioner of Canada. _PIPEDA fair information principles_. https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/[]
+* [[[cockburn01]]] Alistair Cockburn. _Writing Effective Use Cases_. Addison-Wesley. 2001.
+* [[[doty-customer]]] Mosser, S. (2026). _ACME Doty! customer Q&A channel_. Microsoft Teams, SFWRENG 3RA3, Fall 2026.
