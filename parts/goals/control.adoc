@@ -6,11 +6,11 @@
 |===
 |Section | Version | Lead | Delivered | Reviewer | Approved
 
-| **<<g1>>** | | | | |
-| **<<g2>>** | | | | |
-| **<<g3>>** | | | | |
-| **<<g4>>** | | | | |
-| **<<g5>>** | | | | |
-| **<<g6>>** | | | | |
-| **<<g7>>** | | | | |
+| **<<g1>>** | V3 | Muhib Ali | December 10, 2026 | Uzair Khan | December 10, 2026
+| **<<g2>>** | V3 | Muhib Ali | December 10, 2026 | Riken Allen | December 10, 2026
+| **<<g3>>** | V3 | Muhib Ali | December 10, 2026 | Uzair Khan | December 10, 2026
+| **<<g4>>** | V3 | Muhib Ali | December 10, 2026 | Riken Allen | December 10, 2026
+| **<<g5>>** | V3 | Muhib Ali | December 10, 2026 | Uzair Khan | December 10, 2026
+| **<<g6>>** | V3 | Muhib Ali | December 10, 2026 | Riken Allen | December 10, 2026
+| **<<g7>>** | V3 | Muhib Ali | December 10, 2026 | Uzair Khan | December 10, 2026
 |===
