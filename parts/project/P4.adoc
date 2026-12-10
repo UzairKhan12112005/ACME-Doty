@@ -22,7 +22,7 @@ The following backlog breaks the four epics of Sprint 1 into user stories. Busin
 |E3 |As an owner, I want a notification when a Doty Item is ready so that I know when to review it. |3 |2
 |===
 
-The estimated total for Sprint 1 is 84 story points. The notification story can be deferred if necessary, but the consent, privacy, capture, and evidence-based retrieval stories cannot be removed without changing the MVP. The estimate is a planning baseline rather than an established sprint velocity.
+The estimated total for Sprint 1 is 84 story points. The notification story can be deferred if necessary, but the consent, privacy, capture, and evidence-based retrieval stories cannot be removed without changing the MVP. The estimate is a planning baseline rather than an established sprint velocity; its feasibility within the one-month Sprint 1 must be reviewed with the development team.
 
 ==== Sprint 1 deliverables
 
