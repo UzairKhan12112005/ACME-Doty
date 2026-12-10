@@ -19,6 +19,7 @@ ifdef::author_1[]
 Contact: {email_1}
 
 // Add a short, accurate biography if required.
+Uzair Khan is a third-year Software Engineering student at McMaster University, expected to graduate in 2028. He has experience in Java, Python, and C++, with a strong interest in object-oriented programming, data structures, algorithms, and software design. His academic projects include developing games, implementing data structure APIs, and modelling software systems using UML diagrams and formal methods. He also brings strong communication, teamwork, leadership, and problem-solving skills to the project.
 
 endif::[]
 
