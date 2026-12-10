@@ -7,16 +7,18 @@ This document is submitted for **Milestone {milestone}** of {course-number}, {co
 .2+| *Version* 2+| *Delivery* 2+| *Feedback*
 | _Deadline_ | _Delivered_ | _Received_ | _Integrated_ 
 
-| **V1** | | | |
-| **V2** | | | |
-| **V3** | | | |
+| **V1** | October 18, 2026 (optional window) | | |
+| **V2** | November 15, 2026 (optional window) | | |
+| **V3** | December 10, 2026 | | |
 |===
 
 ifdef::author_1[]
 [discrete]
 ==== {author_1}
 
-Here is a quick biography of **{author_1}**. You can contact them at **{email_1}**
+Contact: {email_1}
+
+// Add a short, accurate biography if required.
 
 endif::[]
 
@@ -24,7 +26,9 @@ ifdef::author_2[]
 [discrete]
 ==== {author_2}
 
-Here is a quick biography of **{author_2}**. You can contact them at **{email_2}**
+Contact: {email_2}
+
+// Add a short, accurate biography if required.
 
 endif::[]
 
@@ -32,7 +36,9 @@ ifdef::author_3[]
 [discrete]
 ==== {author_3}
 
-Here is a quick biography of **{author_3}**. You can contact them at **{email_3}**
+Contact: {email_3}
+
+// Add a short, accurate biography if required.
 
 endif::[]
 
@@ -40,7 +46,9 @@ ifdef::author_4[]
 [discrete]
 ==== {author_4}
 
-Here is a quick biography of **{author_4}**. You can contact them at **{email_4}**
+Contact: {email_4}
+
+// Add a short, accurate biography if required.
 
 endif::[]
 
@@ -48,7 +56,9 @@ ifdef::author_5[]
 [discrete]
 ==== {author_5}
 
-Here is a quick biography of **{author_5}**. You can contact them at **{email_5}**
+Contact: {email_5}
+
+// Add a short, accurate biography if required.
 
 endif::[]
 
@@ -56,6 +66,8 @@ ifdef::author_6[]
 [discrete]
 ==== {author_6}
 
-Here is a quick biography of **{author_6}**. You can contact them at **{email_6}**
+Contact: {email_6}
+
+// Add a short, accurate biography if required.
 
 endif::[]
