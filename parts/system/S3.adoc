@@ -1,8 +1,97 @@
 [#s3,reftext=S.3]
 === (S.3) Interfaces
 
-ifdef::env-draft[]
-TIP: _How the system makes the functionality of <<s2>> available to the rest of the world, particularly user interfaces and program interfaces (APIs). It specifies how that functionality will be made available to the rest of the world, including people (users) and other systems. These are interfaces provided by the system to the outside; the other way around, interfaces from other systems, which the system may use, are specified in <<e2>>._  <<BM22>>
-endif::[]
+[caption=""]
+.Figure S.3a: UML diagram of the publicly facing APIs
+image::models/api_interfaces.png[Figure S.3a,width=75%,align="center"]
 
-{emptysec}
+==== S.3.1 AuthorizationAPI
+
+*Available Methods*
+
+[width="100%",cols="41%,59%",options="header",]
+|===
+|*Method Signature* |*Behaviour*
+|prepareForRecording() |Uses the current mode and location to look up consent rules. Tells the app if consent is needed and from who. Also explains why recording may be blocked.
+|recordConsent() |Records a consent decision for current recording. Records who gave consent, when it was given, and the signature.
+|authorizeRecording() |Checks if all required consent and confirmations are in place. If so, a signed recording authorization is issued which expires after a time limit. The DOTY app then sends the authorization to the recording component.
+|withdrawConsent() |Records who withdrew their consent, when, and why. Follow the consent withdrawal procedure using that information.
+|===
+
+==== S.3.2 RecordingAPI
+
+*Available Methods*
+
+[width="100%",cols="41%,59%",options="header",]
+|===
+|*Method Signature* |*Behaviour*
+|receiveAuthorization() |Receives the signed recording authorization from the app and gets ready to start recording. Waits for the button to be pressed to start.
+|getCompletedRecording() |Lets the DOTY app retrieve the finished recording held locally on the physical device.
+|confirmRecordingReceived() |Signals to the physical device that the DOTY app has successfully received the recording. The physical device may now erase the local temporary copy.
+|===
+
+==== S.3.3 MemoryAPI
+
+*Available Methods*
+
+[width="100%",cols="41%,59%",options="header",]
+|===
+|*Method Signature* |*Behaviour*
+|saveDotyFile() |Saves a new Doty file which includes audio, transcript, and summary.
+|listDotyFiles() |Lists the signed in owner’s saved Doty files.
+|getDotyFile() |Loads the selected Doty file
+|exportFile() |Exports a Doty file to a different file type such as docx, pdf, etc. Any clinical/legal exports generate a paper trail for auditing purposes.
+|deleteFile() |Deletes a Doty file and creates a deletion receipt.
+|saveEdit() |Saves an edit made to Doty File
+|removeParticipant() |Removes a participant’s contributions from the audio, transcript, and summary. Then probes Processing component to re-generate transcript and summary from remaining recording. Creates a deletion receipt.
+|===
+
+==== S.3.4 RetrievalAPI
+
+*Available Methods*
+
+[width="100%",cols="41%,59%",options="header",]
+|===
+|*Method Signature* |*Behaviour*
+|search() |Searches for matching words or subject matter in a selected file or across all owner’s saved files. Returns matching passages.
+|answerQuestion() |Answers a question using the selected recordings and links to passages which support the answer. Will verify that an answer exists and if it doesn’t returns that there is no concrete answer
+|findSupportingPassage() |Finds the exact transcript passage linked from an answer. Open the passage and play matching audio if prompted.
+|===
+
+==== S.3.5 ProcessingAPI
+
+*Available Methods*
+
+[width="100%",cols="41%,59%",options="header",]
+|===
+|*Method Signature* |*Behaviour*
+|processRecording() |Checks whether cloud processing is enabled for the current recording. Sends recording to the cloud and produces a speaker-labelled transcript, preserves languages spoken, flags passages where AI is uncertain. Clinical/legal mode requires extra permission from the owner.
+|generateSummary() |Creates a summary from transcript in the owner’s chosen primary language. Summary includes key points, important decisions, action items, and lingering questions. Links supporting passages to each highlighted point. This method may be called by the memory component if a participant is removed.
+|===
+
+==== S.3.6 Wireframes
+
+[cols="1,1",frame=none,grid=none]
+|===
+a|
+[caption=""]
+.Figure S.3.6a: Wireframe UI displaying location and mode selection for new recording.
+image::mockups/wireframe_mode_location.png[width=90%,align="center"]
+
+a|
+[caption=""]
+.Figure S.3.6b: Wireframe UI displaying consent list before recording authorization is given.
+image::mockups/wireframe_consent_list.png[width=90%,align="center"]
+
+a|
+[caption=""]
+.Figure S.3.6c: Wireframe UI displaying asking a question from a selected recording.
+image::mockups/wireframe_ask_question.png[width=90%,align="center"]
+
+a|
+[caption=""]
+.Figure S.3.6d: Wireframe UI displaying DOTY answering a question with supporting passages as evidence.
+image::mockups/wireframe_answer_passages.png[width=90%,align="center"]
+
+|===
+
