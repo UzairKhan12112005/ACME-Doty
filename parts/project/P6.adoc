@@ -1,9 +1,5 @@
-[#p6,reftext=P.6]
 === (P.6) Risk and mitigation analysis
 
-ifdef::env-draft[]
-TIP: _Potential obstacles to meeting the schedule of <<p4>>, and measures for adapting the plan if they do arise. It is essential to be on the lookout for events that could derail the project, and devise mitigation strategies. It can include a SWOT analysis (Strengths, Weaknesses, Opportunities, Threats) for the project._  <<BM22>>
-endif::[]
+The first risk is that a conversation could be recorded under the wrong rules (F2). For example, an owner could leave Doty in Meeting mode during a meeting with a client, or the phone could report the wrong location near a border, so that a recording starts without the consent that the law requires. This would expose the owner and HammerCorp to legal action, harm the people who were recorded, and damage the trust that the product depends on. To reduce this risk, the owner must confirm the mode and jurisdiction for every session, and Clinical/Legal mode requires a second confirmation. When no rules exist for a location, Doty refuses to record instead of guessing. The consent rules for each jurisdiction will also be reviewed by legal experts before that jurisdiction is enabled, and they will be updated through the app.
 
-
-{emptysec}
+The second risk is that summaries or answers could misrepresent what was said (F3 and F5). Mistakes in the transcript or made-up content from the AI model could make it look like someone made a decision or a promise that they never made, which would be especially harmful in workplace and legal settings. To reduce this risk, every summary point and answer must link back to the sentences it is based on, and passages that Doty is unsure about are flagged instead of guessed. Doty will also say when it cannot find support for an answer, and corrections made by the owner will be used in all later answers. The accuracy of Doty will be measured on a set of sample conversations with known answers for each language and mode before each release.
