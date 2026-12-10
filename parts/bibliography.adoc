@@ -3,3 +3,6 @@
 
 * [[[BM22,1]]] Bertrand Meyer. _Handbook of Requirements and Business Analysis_. Springer. 2022.
 * [[[RE97,2]]] Ian Sommerville and Peter Sawyer. _Requirements Engineering: A good Practice Guide_. Wiley. 1997.
+* [[[doty-case]]] Mosser, S. (2026). _Case Study: The ACME Doty! product_. McMaster University, SFWRENG 3RA3, Fall 2026.
+* [[[assignment]]] Mosser, S. (2026). _Assignment: Software Requirement Specification_. McMaster University, SFWRENG 3RA3, Fall 2026.
+* [[[pipeda-principles]]] Office of the Privacy Commissioner of Canada. _PIPEDA fair information principles_. https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/[]
