@@ -1,8 +1,8 @@
 === (P.3) Schedule and milestones
 
-Development will be divided into four proposed two-month sprints, beginning in January 2027. Ontario is the first supported jurisdiction, and later releases will only enable additional jurisdictions after the consent rules have been reviewed. The dates below are planning targets and are subject to approval by HammerCorp.
+Development will be divided into four proposed one-month sprints, beginning in January 2027. Ontario is the first supported jurisdiction, and later releases will only enable additional jurisdictions after the consent rules have been reviewed. The dates below are planning targets and are subject to approval by HammerCorp.
 
-==== Sprint 1 (January – February 2027): Authorized Capture and Basic Memory
+==== Sprint 1 (January 2027): Authorized Capture and Basic Memory
 
 * *Epic 1:* As an owner, I want to prepare a session using reviewed consent rules so that Doty only records when the required authorization has been obtained (F2).
 * *Epic 2:* As an owner, I want to start, pause, stop, and transfer an authorized recording with a visible status light so that I can participate in the conversation without taking notes (F1, N2).
@@ -11,18 +11,18 @@ Development will be divided into four proposed two-month sprints, beginning in J
 
 Justification of the Minimum Viable Product (MVP): The first sprint establishes a complete capture-to-retrieval workflow for a restricted Ontario Meeting-mode pilot using authorized test conversations. It is minimal because it can initially support English, one recording at a time for questions, and prototype hardware rather than the complete production device. It is viable because it demonstrates the four steps of the vision in G.3, and it includes both F2 and F5, the two requirements identified as most important in G.4. Consent, encryption, withdrawal, deletion, and retention cannot be postponed because they protect the people recorded. Lecture and Clinical/Legal modes remain disabled until their respective rules and controls have been verified. This is an internal pilot, not a public release.
 
-==== Sprint 2 (March – April 2027): Lecture Mode and Extended Retrieval
+==== Sprint 2 (February 2027): Lecture Mode and Extended Retrieval
 
 * *Epic 5:* As a professor or student, I want to prepare and record lectures under the applicable consent rules so that lectures can be reviewed afterward.
 * *Epic 6:* As an owner, I want transcription in English, French, and Spanish, with summaries in my chosen supported language, so that I can use Doty for different conversations.
 * *Epic 7:* As an owner, I want to search across my retained Doty Items, correct speaker labels, and export permitted content so that I can organize information from earlier conversations.
 
-==== Sprint 3 (May – June 2027): Clinical/Legal Mode and Privacy Controls
+==== Sprint 3 (March 2027): Clinical/Legal Mode and Privacy Controls
 
 * *Epic 8:* As a confidential practitioner, I want a second mode confirmation and local-only storage by default so that sensitive conversations are not sent to an external provider without my explicit approval.
 * *Epic 9:* As a recorded participant, I want withdrawals and deletion requests to be enforced across audio, transcripts, summaries, and the search index so that my words do not remain accessible after removal.
 
-==== Sprint 4 (July – August 2027): Integration and Release Readiness
+==== Sprint 4 (April 2027): Integration and Release Readiness
 
 * *Epic 10:* As an owner, I want Doty to record for a full working day, recover from interrupted transfers, and remain easy to operate so that I can rely on it throughout the day.
 * *Epic 11:* As a HammerCorp representative, I want the three modes and the supported languages to pass privacy, security, accuracy, and usability testing so that the product is ready for an Ontario release.
@@ -31,8 +31,8 @@ Justification of the Minimum Viable Product (MVP): The first sprint establishes 
 [cols="2,2,5",options="header"]
 |===
 |Target date |Milestone |Deliverable
-|February 28, 2027 |MVP pilot |Authorized Meeting-mode capture, protected Doty Item, basic grounded retrieval.
-|April 30, 2027 |Expanded pilot |Lecture mode, three supported languages, cross-item retrieval and permitted export.
-|June 30, 2027 |Confidential-mode pilot |Clinical/Legal restrictions and complete privacy-control verification.
-|August 31, 2027 |Ontario release readiness |Integrated device, app, and backend; completed acceptance and release review.
+|January 31, 2027 |MVP pilot |Authorized Meeting-mode capture, protected Doty Item, basic grounded retrieval.
+|February 28, 2027 |Expanded pilot |Lecture mode, three supported languages, cross-item retrieval and permitted export.
+|March 31, 2027 |Confidential-mode pilot |Clinical/Legal restrictions and complete privacy-control verification.
+|April 30, 2027 |Ontario release readiness |Integrated device, app, and backend; completed acceptance and release review.
 |===
