@@ -1,6 +1,6 @@
 == Control Information
 
-This document is submitted for **Milestone {milestone}** of {course-number}, {course-term}.
+This document is submitted for **Milestone 3** of 3RA3, Term 1.
 
 [cols="^1,^2,^2,^2,^2"]
 |===
