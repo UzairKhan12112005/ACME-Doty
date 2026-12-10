@@ -4,4 +4,4 @@ Uzair Khan <khanu47@mcmaster.ca>; Author 2 <a2@mcmaster.ca>; Author 3 <a3@mcmast
 :course-term: Fall 2026
 :revnumber: 3
 :milestone: 3
-:env-draft: // Comment this variable to disable draft mode
+// :env-draft: Comment this variable to disable draft mode
