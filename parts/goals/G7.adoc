@@ -1,8 +1,88 @@
 [#g7,reftext=G.7]
 === (G.7) Stakeholders and requirements sources
 
-ifdef::env-draft[]
-TIP: _Groups of people who can affect the project or be affected by it, and other places to consider for information about the project and system. It lists stakeholders and other requirements sources. It should define stakeholders as categories of people, not individuals, even if such individuals are known at the time of writing. The main goal of chapter <<g7>> is to avoid forgetting any category of people whose input is relevant to the project. It also lists documents and other information that the project, aside from soliciting input from stakeholders, can consult for requirements information._  <<BM22>>
-endif::[]
+[width="100%",cols="25%,25%,25%,25%",options="header",]
+|===
+|Stakeholder | |Persona |Category
+|Direct Customers |Professors |Sheldon |Direct
+| |Students |Sheela |Direct
+| |Office Workers |Sasha |Direct
+| |Confidential Practitioners |Nadia |Direct
+|People Being Recorded |Recorded Participants |Omar |Direct
+|Governmental Figures |Information and Privacy Commissioner of Ontario (IPC) |Alexis |Indirect
+| |Civil Courts (Personal Disputes) |Avadesh |Indirect
+|===
 
-{emptysec}
+==== G.7.1 Direct Stakeholders
+
+===== 1. Professors
+
+*Description:* Professors are educators responsible for delivering lectures, conducting academic discussions, and participating in faculty meetings. They regularly communicate information that students and colleagues may need to reference later.
+
+*Relevance:* Professors are important stakeholders because Doty is intended to capture lectures and meetings while allowing users to remain focused on the conversation. Their feedback can help identify recording needs, expectations for accurate transcripts, and concerns surrounding student privacy and institutional recording policies.
+
+*Persona — Sheldon:* Sheldon is a university professor who teaches several lectures each week and regularly attends faculty meetings. He often finds it difficult to keep track of important questions, discussions, and decisions while focusing on teaching or participating in meetings. Sheldon is interested in using Doty to record conversations, generate summaries, and revisit important information afterward. However, he wants to ensure that recordings are accurate and that students and colleagues are aware when conversations are being recorded.
+
+===== 2. Students
+*Description:* Students attend lectures, participate in academic discussions, and review course material to support their learning. They frequently rely on handwritten or digital notes to remember important explanations and information.
+
+*Relevance:* Students are relevant because Doty aims to reduce the need for manual note-taking while improving access to previously discussed information. Their perspectives can help establish requirements for transcription accuracy, searchable lecture records, ease of use, and affordability.
+
+*Persona — Sheela:* Sheela is a university student balancing a busy course schedule, assignments, and extracurricular activities. During lectures, she often struggles to take detailed notes while fully understanding what her professor is explaining. She wants to use Doty to capture lectures, create organized summaries, and search previous discussions when preparing for exams. Since Sheela has a limited student budget, affordability and ease of use are important factors in her decision to purchase Doty.
+
+===== 3. Office Workers
+*Description:* Office workers frequently participate in meetings, coordinate responsibilities, and communicate project information with colleagues. They must often document decisions, deadlines, and assigned tasks to ensure that work progresses efficiently.
+
+*Relevance:* Office workers represent an important target audience because Doty is intended to capture workplace conversations and make previously discussed information easier to retrieve. Their feedback can help determine how recordings and summaries should support information organization, task tracking, and communication within professional environments.
+
+*Persona — Sasha:* Sasha works as a project coordinator at a company where she attends multiple meetings and communicates with different teams throughout the day. She is responsible for keeping track of decisions, deadlines, and responsibilities discussed during these meetings. Sasha frequently spends additional time reviewing handwritten notes and following up with coworkers to clarify information. She hopes Doty will automatically record discussions, identify important decisions, and provide searchable summaries, allowing her to focus more on participating in meetings rather than documenting them.
+
+===== 4. Confidential Practitioners
+
+*Description:* Confidential practitioners are lawyers, therapists, doctors, and consultants who meet with clients or patients to discuss private matters. Their conversations often involve sensitive legal or health information that they have a professional duty to protect.
+
+*Relevance:* Confidential practitioners are important stakeholders because Doty is intended to be used in confidential professional settings, where recording devices are usually not allowed today. Their feedback can help establish the strictest requirements for consent, data storage, and the protection of sensitive information.
+
+*Persona — Nadia:* Nadia is a family lawyer who meets with several clients each day to discuss sensitive personal matters. She takes handwritten notes during these meetings and often feels that she is not giving her clients her full attention. Nadia is interested in using Doty to keep an accurate record of what her clients tell her so that she can focus on listening. However, she would only allow a device in the room if she could prove that each client agreed to be recorded and that their information would stay private and would not be kept longer than necessary.
+
+===== 5. Recorded Participants
+
+*Description:* Recorded participants are people who are recorded by Doty but do not own one, such as coworkers, classmates, clients, or patients. They interact with Doty only by giving or refusing their consent and by asking the owner to delete their words.
+
+*Relevance:* Recorded participants are relevant because Doty records everyone in the room and not only its owner. Their perspectives can help establish requirements for how people are informed that they are being recorded, how they give or withdraw consent, and how their words can be deleted.
+
+*Persona — Omar:* Omar is a working professional on Sasha's team who regularly attends her meetings and brainstorming sessions. He is not particularly familiar with advanced technology and prefers things that are simple and do not require him to install anything. Omar often shares early ideas out loud and is not always comfortable with them being recorded. However, he does not mind Doty being used as long as he is clearly told when he is being recorded, can say no without it being awkward, and can have his words deleted if he later regrets them.
+
+==== G.7.2 Indirect Stakeholders
+
+===== 1. Information and Privacy Commissioner of Ontario (IPC)
+*Description:* The Information and Privacy Commissioner of Ontario is a regulatory authority responsible for overseeing compliance with certain provincial privacy and access-to-information laws. Privacy professionals associated with the IPC are concerned with how organizations collect, use, store, and disclose personal information.
+
+*Relevance:* The IPC is relevant because Doty may capture personal or confidential information belonging to individuals other than the device owner. Its published guidance and regulatory perspective can help inform privacy requirements relating to consent, appropriate information handling, unauthorized access, and the protection of recorded conversations.
+
+===== 2. Civil Courts and Legal Professionals
+
+*Description:* Civil courts handle disputes that may involve privacy, consent, recorded conversations, and the reliability of information presented as evidence. Legal professionals involved in these matters must consider how digital recordings and AI-generated transcripts are obtained, interpreted, and used.
+
+*Relevance:* These stakeholders are relevant because Doty's recordings could become involved in disputes concerning unauthorized recording, information disclosure, or the accuracy of documented conversations. Their perspectives can help identify requirements concerning record integrity, confidentiality, and the reliability of information retained by the system.
+
+==== G.7.3 Additional Requirements Sources
+
+===== 1. Competing Recording Products (Sony and Plaud)
+
+*Description:* Sony offers consumer audio-recording products designed to capture and store spoken information, while Plaud provides AI-assisted recording products that support transcription, summarization, and the organization of recorded conversations. Their product specifications, documentation, and user-facing features provide information about recording functionality, hardware capabilities, and how recording hardware can be combined with AI-powered information processing.
+
+*Relevance:* Analyzing Sony's recording products can help establish expectations for Doty's physical design, portability, battery performance, and recording quality, while studying Plaud can help identify common expectations for transcription, summaries, and searchable conversation records. Comparing these products can also show how existing products communicate recording responsibilities and how Doty's proposed consent-management approach could differ.
+
+===== 2. Privacy Legislation and Regulatory Guidance
+
+*Description:* Applicable privacy legislation, official regulatory guidance, and institutional recording policies provide information about the obligations associated with collecting, storing, and disclosing recorded conversations. These sources are especially important when recordings contain personal information or occur in confidential professional environments.
+
+*Relevance:* Reviewing these materials can help identify legal and organizational constraints relevant to Doty's intended use in Ontario and other North American jurisdictions. They can also support the development of requirements for recording authorization, privacy protection, access restrictions, and the handling of sensitive information.
+
+===== 3. Creation/Development Team: Hardware Professionals and Mechanical Engineers (Sulaman)
+
+*Description:* Hardware professionals and mechanical engineers are responsible for designing, developing, and evaluating the physical components of Doty. Their work involves considerations such as device size, microphone placement, battery performance, durability, and manufacturing feasibility.
+
+*Relevance:* These experts are important because Doty's recording capabilities depend on the reliability and practicality of its physical device. Their expertise can help establish realistic hardware requirements and identify technical limitations that may affect recording quality, portability, and user experience.
+
