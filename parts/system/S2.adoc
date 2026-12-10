@@ -1,8 +1,100 @@
-[#s2,reftext=S.2]
 === (S.2) Functionality
 
-ifdef::env-draft[]
-TIP: _**This is the bulk of the System book, describing elements of functionality (behaviors)**. This chapter corresponds to the traditional view of requirements as defining "**what the system does**”. It is organized as one section, S.2.n, for each of the components identified in <<s1>>, describing the corresponding behaviors (functional and non-functional properties)._  <<BM22>>
-endif::[]
+The functional and non-functional requirements below are organized by the five business components identified in S.1. Each requirement traces back to the functionality overview in G.4 (F1 to F5, N1 and N2). Transcription and summarization are placed under Memory, since they are the steps that turn a capture into a stored Doty Item.
 
-{emptysec}
+==== (S.2.1) Authorization
+
+.Functional requirements
+[cols="2,7,2",options="header"]
+|===
+|ID |Requirement |Traces to
+|AUT-F1 |The app shall suggest the jurisdiction from the phone's location and require the owner to confirm or correct it before a capture can be prepared. |F2
+|AUT-F2 |The app shall look up the reviewed consent rule for the selected mode and confirmed jurisdiction, and refuse to prepare a capture when no reviewed rule exists. |F2
+|AUT-F3 |The app shall collect and store a consent record for every party the rule requires: the owner's confirmation that participants were informed in Meeting mode, the professor's permission in Lecture mode, and explicit consent from every party in Clinical/Legal mode. Selecting Clinical/Legal mode shall require a second confirmation from the owner. |F2
+|AUT-F4 |The app shall issue a signed authorization that expires after 30 minutes only once every required consent record exists, and shall record the time of any consent withdrawal during a capture. |F2, F4
+|===
+
+.Non-functional requirements
+[cols="2,7,2",options="header"]
+|===
+|ID |Requirement |Traces to
+|AUT-N1 |Security: The device shall reject any authorization that has expired, has been altered, or was not signed by the owner's paired app. |N1
+|AUT-N2 |Usability: A returning owner shall be able to prepare a Meeting-mode capture, from opening the app to a ready device, in 60 seconds or less. |G.3
+|===
+
+==== (S.2.2) Recording
+
+.Functional requirements
+[cols="2,7,2",options="header"]
+|===
+|ID |Requirement |Traces to
+|REC-F1 |The device shall start recording only when it holds a valid authorization. Otherwise, it shall blink its refusal pattern and record nothing. |F1, F2
+|REC-F2 |A short press of the button shall start, pause, or resume a capture, and holding the button for two seconds shall end it. The status light shall be solid red while recording and amber while paused. |F1
+|REC-F3 |The device shall store each capture encrypted on the device itself, without needing any network connection. |F1, N1
+|REC-F4 |The device shall send completed captures to the paired app and erase them from its own storage only after the app confirms that it received them. |F1
+|===
+
+.Non-functional requirements
+[cols="2,7,2",options="header"]
+|===
+|ID |Requirement |Traces to
+|REC-N1 |Endurance: The device shall record continuously for at least 10 hours on one charge. |N2
+|REC-N2 |Discreet design: The device shall weigh no more than 40 g and have exactly one button, one status light, and no screen. |N2
+|===
+
+==== (S.2.3) Memory
+
+.Functional requirements
+[cols="2,7,2",options="header"]
+|===
+|ID |Requirement |Traces to
+|MEM-F1 |Memory shall save the owner's corrections to speaker names, transcript passages, and summary points, and shall export transcripts and summaries as text or Word files when the mode allows it. Clinical/Legal exports shall be recorded in an audit trail. |F4
+|MEM-F2 |Memory shall apply the retention rule of each mode: Meeting items are kept until the owner deletes them, Lecture items trigger a deletion prompt at the end of the term, and Clinical/Legal items are not kept after processing unless the owner asks. It shall also delete either a whole Doty Item or one participant's words and return a deletion receipt. |F4
+|===
+
+.Non-functional requirements
+[cols="2,7,2",options="header"]
+|===
+|ID |Requirement |Traces to
+|MEM-N1 |Data protection: All Doty Items shall be encrypted when stored and when sent, data from Canadian owners shall only be stored and processed in Canada, and no provider contract may allow training on conversations. |N1
+|MEM-N2 |Complete deletion: A deleted Doty Item or participant's words shall be removed from all active storage and the search index immediately, and from backups within 30 days. |N1, F4
+|===
+
+==== (S.2.4) Retrieval
+
+.Functional requirements
+[cols="2,7,2",options="header"]
+|===
+|ID |Requirement |Traces to
+|RET-F1 |Retrieval shall search for words and topics within one Doty Item or across all of the owner's Doty Items, using the corrected version of each item. |F5
+|RET-F2 |Retrieval shall answer plain-language questions using only passages from the owner's Doty Items, and every answer shall link to at least one supporting passage. |F5
+|RET-F3 |When the passages do not support an answer or disagree with each other, Retrieval shall say so or mark the answer as uncertain, and it shall not give advice beyond what was discussed. |F5
+|RET-F4 |Selecting a supporting passage shall open that moment in the transcript and play the matching audio when it was kept. |F5
+|===
+
+.Non-functional requirements
+[cols="2,7,2",options="header"]
+|===
+|ID |Requirement |Traces to
+|RET-N1 |Access control: Retrieval shall only search Doty Items owned by the signed-in owner, and deleted content shall never appear in search results or answers. |N1
+|RET-N2 |Responsiveness: For an owner with up to 500 Doty Items, 95% of questions shall receive an answer within 5 seconds. |F5
+|===
+
+==== (S.2.5) Processing
+
+.Functional requirements
+[cols="2,7,2",options="header"]
+|===
+|ID |Requirement |Traces to
+|PROC-F1 |After a capture ends, Processing shall produce a transcript that labels each sentence with its speaker and keeps it in the language it was spoken (English, French, or Spanish). Passages it is unsure about shall be flagged instead of guessed. |F3
+|PROC-F2 |Processing shall produce a summary in the owner's chosen language that lists key points, decisions, action items, and open questions, each linked to its supporting passages. |F3
+|PROC-F3 |Clinical/Legal captures shall only be processed when the owner has explicitly turned on cloud processing for that capture. |N1
+|===
+
+.Non-functional requirements
+[cols="2,7,2",options="header"]
+|===
+|ID |Requirement |Traces to
+|PROC-N1 |Data Residency: When cloud processing is enabled for a Canadian owner, the audio shall be processed in a data centre physically located in Canada. |N1
+|PROC-N2 |Summary Accuracy: All action items, decisions, and questions highlighted in the summary must accurately reflect what was said in the conversation and/or what is written in the transcript. |F3
+|===
