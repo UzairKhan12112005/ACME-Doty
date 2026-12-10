@@ -1,6 +1,6 @@
 === (S.2) Functionality
 
-The functional and non-functional requirements below are organized by the five business components identified in S.1. Each requirement traces back to the functionality overview in G.4 (F1 to F5, N1 and N2). Transcription and summarization are placed under Memory, since they are the steps that turn a capture into a stored Doty Item.
+The functional and non-functional requirements below are organized by the five business components identified in S.1. Each requirement traces back to the functionality overview in G.4 (F1 to F5, N1 and N2). Transcription and summarization are placed under Processing (S.2.5), while Memory (S.2.3) handles the resulting Doty Items, corrections, retention, and deletion.
 
 ==== (S.2.1) Authorization
 
@@ -67,8 +67,8 @@ The functional and non-functional requirements below are organized by the five b
 |===
 |ID |Requirement |Traces to
 |RET-F1 |Retrieval shall search for words and topics within one Doty Item or across all of the owner's Doty Items, using the corrected version of each item. |F5
-|RET-F2 |Retrieval shall answer plain-language questions using only passages from the owner's Doty Items, and every answer shall link to at least one supporting passage. |F5
-|RET-F3 |When the passages do not support an answer or disagree with each other, Retrieval shall say so or mark the answer as uncertain, and it shall not give advice beyond what was discussed. |F5
+|RET-F2 |Retrieval shall answer plain-language questions using only passages from the owner's Doty Items, and every substantive answer shall link to at least one supporting passage. |F5
+|RET-F3 |When no supporting passage exists, Retrieval shall report that it cannot answer; when passages disagree, it shall mark the answer as uncertain and link to the relevant passages. It shall not give advice beyond what was discussed. |F5
 |RET-F4 |Selecting a supporting passage shall open that moment in the transcript and play the matching audio when it was kept. |F5
 |===
 
@@ -88,7 +88,7 @@ The functional and non-functional requirements below are organized by the five b
 |ID |Requirement |Traces to
 |PROC-F1 |After a capture ends, Processing shall produce a transcript that labels each sentence with its speaker and keeps it in the language it was spoken (English, French, or Spanish). Passages it is unsure about shall be flagged instead of guessed. |F3
 |PROC-F2 |Processing shall produce a summary in the owner's chosen language that lists key points, decisions, action items, and open questions, each linked to its supporting passages. |F3
-|PROC-F3 |Clinical/Legal captures shall only be processed when the owner has explicitly turned on cloud processing for that capture. |N1
+|PROC-F3 |Clinical/Legal captures shall be processed only when the owner explicitly enables cloud processing for that capture. Otherwise, the app shall keep the audio on the phone and stop processing, as described in UC3 (G.5). |N1
 |===
 
 .Non-functional requirements
