@@ -1,8 +1,7 @@
 [#g6,reftext=G.6]
 === (G.6) Limitations and Exclusions
 
-ifdef::env-draft[]
-TIP: _Aspects that the system need not address. It states what the system will not do. This chapter addresses a key quality attribute of good requirements: the requirements must be delimited (or “scoped”). <<g6>> is not, however, the place for an analysis of risks and obstacles, which pertain to the project rather than the goals and correspondingly appears in chapter <<p6>>._  <<BM22>>
-endif::[]
+* *No translation or real-time processing:* Doty is not a translator. Each sentence stays in the language it was spoken in, and only the summary is written in the owner's chosen language. Processing also happens only after a recording ends, so the owner cannot ask Doty questions during a conversation.
+* *No connections to other software:* The first version of Doty does not connect to meeting platforms such as Teams or Zoom, to calendars, or to planning and project tracking tools. In a hybrid meeting, Doty only captures what comes out of the room's speakers. Exporting files in standard formats is the only way to move information out of Doty.
+* *No shared or institutional accounts:* Doty is a personal product, and the person who owns the device owns the recordings. There are no shared workspaces, administrator accounts, or organization-wide rules for keeping recordings. However, the owner can still export or share individual Doty Items, as long as the rules of the mode allow it.
 
-{emptysec}
