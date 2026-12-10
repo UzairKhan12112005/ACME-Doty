@@ -7,9 +7,9 @@ This document is submitted for **Milestone {milestone}** of {course-number}, {co
 .2+| *Version* 2+| *Delivery* 2+| *Feedback*
 | _Deadline_ | _Delivered_ | _Received_ | _Integrated_ 
 
-| **V1** | October 18, 2026 (optional window) | | |
-| **V2** | November 15, 2026 (optional window) | | |
-| **V3** | December 10, 2026 | | |
+| **V1** | October 18, 2026 (optional window) | December 10, 2026 | |
+| **V2** | November 15, 2026 (optional window) | December 10, 2026 | |
+| **V3** | December 10, 2026 | December 10, 2026 | |
 |===
 
 ifdef::author_1[]
