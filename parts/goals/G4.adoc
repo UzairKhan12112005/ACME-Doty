@@ -1,9 +1,44 @@
 [#g4,reftext=G.4]
 === (G.4) Functionality overview
 
-ifdef::env-draft[]
-TIP: _Overview of the functions (behavior) of the system. Principal properties only (details are in the System book). It is a short overview of the functions of the future system, a kind of capsule version of book S, skipping details but enabling readers to get a quick grasp of what the system will do._  <<BM22>>
-endif::[]
+Functional Requirements
 
-{emptysec}
+[width="100%",cols="11%,89%",options="header",]
+|===
+|ID |Functional requirement
+|F1 |Capture conversations: The owner starts, pauses, and stops a recording with the device's single button, and the device stores the audio for a full working day without needing an internet connection. The status light shows whenever Doty is recording so that everyone in the room can see it.
+|F2 |Establish compliance before recording: Before any recording starts, the companion app determines the mode (Meeting, Lecture, or Clinical/Legal) and the location, and it collects the consent that this combination requires. If the requirements cannot be met, Doty refuses to record, and pressing the button can never get around this check.
+|F3 |Understand recordings: After a recording ends, Doty produces a transcript that shows who said what in English, French, or Spanish, along with a summary of key points, decisions, action items, and open questions. Passages that Doty is unsure about are flagged instead of guessed.
+|F4 |Remember and manage recordings: Each recording becomes a Doty Item that the owner can review, correct, export, and delete, and how long it is kept depends on the mode. When a participant asks, the owner can delete that participant's words from a Doty Item.
+|F5 |Retrieve information by asking: The owner can search within one recording or across all of them, and ask questions in plain language that are answered only from what was recorded. Every answer points to the passages it is based on and says when it is unsure.
+|===
+
+The two most important functional requirements are F2 and F5. F2 is what allows HammerCorp to sell Doty at all. A device that records people without the right consent would expose HammerCorp to legal action in every place it is sold, and the case study is clear that an impressive but untrustworthy Doty would be a failure. F2 is also what makes Doty usable in clinical and legal settings, where competing products are not allowed. F5 is the feature that users will use most often, and it is what turns a recorder into a memory. Without it, Doty would be just another audio recorder competing on price. F1, F3, and F4 are still needed, but existing products already offer similar features, so they do not set Doty apart.
+
+Non-functional requirements
+
+[width="100%",cols="11%,89%",options="header",]
+|===
+|ID |Non-functional requirement
+|N1 |Confidentiality and data location: All recordings and the data created from them are encrypted when stored and when sent, in every mode. Data from Canadian users stays in Canada, no outside provider may use conversations to train its models, and Clinical/Legal data stays on the owner's devices unless the owner explicitly turns on cloud processing.
+|N2 |Long battery life and a discreet design: The device must be able to record for a full working day on one charge while staying small enough to carry around and to place on a table without drawing attention. Its only controls are one button and one status light.
+|===
+
+N1 is what makes the trust described in G.3 possible. Participants and regulators can only trust Doty if their words are protected wherever they are stored or sent, and the customer has asked for encryption, Canadian data storage, and a guarantee that providers will not train on conversations. N2 supports the owner's goal of being present. If the device runs out of battery in the middle of the afternoon, or if it draws attention in the room, the owner has to start thinking about it again, which brings back the split attention described in G.2.
+
+RACI matrix
+
+_R = Responsible, A = Accountable, C = Consulted, I = Informed. Columns: PF = professors, ST = students, OW = office workers, CP = confidential practitioners, RP = recorded participants, IPC = Information and Privacy Commissioner of Ontario, CC = civil courts and legal professionals, HC = HammerCorp (client)._
+
+[width="100%",cols="12%,11%,11%,11%,11%,11%,11%,11%,11%",options="header",]
+|===
+|Req. |PF |ST |OW |CP |RP |IPC |CC |HC
+|F1 |R |R |R |R |I |I |I |A
+|F2 |R |R |R |R |R |C |C |A
+|F3 |C |C |C |C |I |I |C |A
+|F4 |R |R |R |R |C |C |C |A
+|F5 |C |C |C |C |I |I |C |A
+|N1 |I |I |I |C |C |C |I |A
+|N2 |C |C |C |C |I |I |I |A
+|===
 
