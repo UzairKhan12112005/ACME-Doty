@@ -1,85 +1,63 @@
 === (P.7) Requirements process and report
 
-The requirements for ACME Doty will be gathered through stakeholder interviews, competitor analysis, and research into privacy regulations and recording practices. Interviews with direct stakeholders will focus on understanding their needs, expectations, and concerns, while additional research will help identify external constraints and existing approaches to audio recording and information management.
+==== Direct stakeholder interviews
 
-==== Direct Stakeholder Interviews
-
-===== 1. Professors — Sheldon
-
+* *Professors — Sheldon*
++
 *Type of Interview: Open Interview*
-
++
 An open interview will be conducted to understand how professors manage information during lectures, academic discussions, and faculty meetings. This approach allows participants to explain their experiences and concerns in detail, particularly regarding recording consent, student privacy, transcription accuracy, and the practical challenges of using recording technology in educational environments.
-
++
 *Most Important Question:*
-
++
 "What features would make Doty useful during your lectures and meetings, and what concerns would you have about recording these conversations?"
-
++
 This question is important because it encourages professors to identify both the expected benefits and potential limitations of Doty. Their responses can help establish functional requirements for lecture recording and information retrieval while identifying privacy and usability concerns that may affect adoption.
 
-===== 2. Students — Sheela
-
+* *Students — Sheela*
++
 *Type of Interview: Closed Interview*
-
++
 A closed interview will be used to identify which recording and information-retrieval features students consider most valuable. Providing structured answer choices will make it easier to compare student preferences and identify common priorities for Doty's educational applications.
-
++
 *Most Important Question:*
-
++
 "Which of these features would be most useful to you when studying: full lecture transcripts, summarized notes, or the ability to search previous recordings?"
-
++
 This question helps determine which capabilities students would prioritize when using Doty to review course material. The responses can guide the prioritization of transcription, summarization, and search functionality while supporting decisions about the application's design and usability.
 
-===== 3. Office Workers — Sasha
-
+* *Office Workers — Sasha*
++
 *Type of Interview: Open Interview*
-
++
 An open interview will be conducted to explore how office workers currently document, organize, and retrieve information discussed during workplace meetings. This method allows participants to describe specific challenges involving decisions, deadlines, responsibilities, and communication that may not be captured through predetermined answer choices.
-
++
 *Most Important Question:*
-
++
 "What information do you find most difficult to remember after meetings, and how would you want Doty to organize that information?"
-
++
 This question is relevant because it identifies the types of information that users consider most important to preserve after a meeting. The answers can help establish requirements for organizing recorded conversations, generating useful summaries, and retrieving specific decisions or responsibilities.
 
-===== 4. Confidential Practitioners — Nadia
-
+* *Confidential Practitioners — Nadia*
++
 *Type of Interview: Open Interview*
-
++
 An open interview will be conducted to understand the professional duties that practitioners must respect and what would make them comfortable allowing Doty into a meeting with a client. This approach allows participants to share real examples of situations where confidentiality was at stake, which are difficult to capture through predetermined answer choices.
-
++
 *Most Important Question:*
-
++
 "What would need to be true for you to allow a recording device in a meeting with one of your clients?"
-
++
 This question is important because it identifies the conditions that Doty must meet before it can be used in confidential settings. The responses can help confirm that the requirements for consent, data storage, and retention in Clinical/Legal mode are strict enough, and reveal professional duties that may have been missed.
 
-===== 5. Recorded Participants — Omar
-
+* *Recorded Participants — Omar*
++
 *Type of Interview: Open Interview*
-
++
 An open interview will be conducted to understand how people who do not own a Doty feel about being recorded and what would make them comfortable. These feelings are personal and differ from one person to another, so an open format gives participants room to explain their concerns in their own words.
-
++
 *Most Important Question:*
-
++
 "How would you want to be told that you are being recorded, and how would you want to say no?"
-
++
 This question helps identify how Doty should inform participants and collect their consent. The answers can guide the design of the consent methods, such as scanning a QR code, giving spoken agreement, and the status light, as well as the steps for withdrawing consent.
-
-==== Additional Requirements Elicitation
-
-Information from indirect stakeholders and other requirements sources will be collected primarily through document analysis and competitor research. This will include reviewing existing recording products, relevant privacy guidance, institutional recording practices, and legal considerations to identify external constraints and opportunities for improving Doty's design.
-
-The findings from these activities will be compared with the direct stakeholder interviews to identify common needs, conflicting expectations, and areas requiring further clarification. This process will help maintain consistency between Doty's intended functionality, stakeholder requirements, and the environments in which the product is expected to operate.
-
-In addition, the customer's answers in the #customer channel will continue to be used to clarify the business domain, such as the list of modes, the consent rules for each mode, and how long recordings are kept. Hardware experts from the creation and development team, identified as a requirements source in G.7.3, will also be consulted through the interview below.
-
-===== Hardware Professionals and Mechanical Engineers — Sulaman
-
-*Type of Interview: Open Interview*
-
-An open interview will be conducted to investigate the technical challenges associated with developing Doty's compact recording device. This approach allows hardware specialists to explain design limitations, engineering trade-offs, and practical considerations involving microphone placement, battery capacity, physical durability, and manufacturing costs.
-
-*Most Important Question:*
-
-"What are the main challenges in designing Doty to be small and portable while maintaining good recording quality and battery life?"
-
-This question is important because it helps identify potential conflicts between Doty's portability, recording performance, and power consumption. The responses can help establish realistic hardware requirements and identify technical risks that should be considered during product development.
