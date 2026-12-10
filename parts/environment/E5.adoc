@@ -1,9 +1,8 @@
 [#e5,reftext=E.5]
 === (E.5) Effects
 
-ifdef::env-draft[]
-TIP: _Elements and properties of the environment that the system will affect. It defines effects of the system's operations on properties of the environment. Where the previous two categories (<<e3>>, <<e4>>) defined influences of the environment on the system, effects are influences in the reverse direction._  <<BM22>>
-endif::[]
-
+* *Reduced Dependence on Manual Note-Taking:* ACME Doty could reduce the need for students, professors, and office workers to manually document conversations by allowing them to focus on participating in lectures, meetings, and discussions while authorized recordings are captured. This change may improve attention and engagement while reducing the time users spend reviewing incomplete handwritten notes or attempting to recall information from memory.
+* *Improved Accessibility and Retrieval of Information:* By transforming recorded conversations into searchable transcripts and AI-generated summaries, Doty could change how individuals organize, retrieve, and review important information from previous interactions. Students could revisit lecture explanations more efficiently, while professionals could more easily locate decisions, assigned responsibilities, and deadlines discussed during earlier meetings.
+* *Increased Awareness of Recording and Consent:* Doty's recording authorization process could encourage greater awareness of privacy and consent among participants in workplaces, educational institutions, and confidential professional environments. This may lead to more transparent recording practices by encouraging participants to understand when conversations are being recorded and ensuring that applicable authorization requirements are addressed before recording begins.
 
 {emptysec}

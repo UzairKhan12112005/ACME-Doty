@@ -1,10 +1,14 @@
 [#e4,reftext=E.4]
 === (E.4) Assumptions
 
-ifdef::env-draft[]
-TIP: _Properties of the environment that may be assumed, with the goal of facilitating the project and simplifying the system. It defines properties that are not imposed by the environment (like those in <<e3>>) but assumed to hold, as an explicit decision meant to facilitate the system's construction._  <<BM22>>
-endif::[]
+The project assumes the following conditions will hold in the environment where ACME Doty is used:
 
+* *Compatible Phone and Device Access:* Owners have a supported smartphone, a working Doty device, and the ability to connect them through the companion app. They can access the app when preparing a new capture or reviewing saved material.
+* *Accurate User Confirmation:* Owners can identify whether a conversation is a Meeting, Lecture, or Clinical/Legal session and can verify the jurisdiction suggested by the phone. The system relies on this confirmation rather than assuming location data is always correct.
+* *Opportunity to Obtain Consent:* Before recording, the owner can inform the people involved and obtain whatever agreement the applicable rules require. In settings where consent cannot be obtained or recording is prohibited, the owner will not proceed with a capture.
+* *Availability of Reviewed Consent Rules:* Qualified reviewers and authoritative policy sources can provide current rules for the jurisdictions and settings that HammerCorp chooses to support. Unsupported or uncertain combinations remain unavailable until their rules are confirmed.
+* *Intermittent Connectivity for Processing:* An internet connection may be unavailable during a conversation, but the owner can reconnect the device and phone afterward, and the external services needed for permitted transcription and retrieval can be reached at a later time.
+* *Review of AI-Generated Content:* Owners understand that transcripts, summaries, and answers can contain mistakes and will check supporting audio or transcript passages and correct errors before relying on important information.
 
 {emptysec}
 

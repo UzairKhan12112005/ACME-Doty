@@ -1,8 +1,110 @@
 [#s6,reftext=S.6]
 === (S.6) Verification and acceptance criteria
 
-ifdef::env-draft[]
-TIP: _Specification of the conditions under which an implementation will be deemed satisfactory. Here, "verification" as shorthand for what is more explicitly called "Verification & Validation" (V&V), covering several levels of testing — module testing, integration testing, system testing, user acceptance testing — as well as other techniques such as static analysis and, when applicable, program proving._  <<BM22>>
-endif::[]
+=== S.6.1 Verification and validation of functional requirements
+
+Unit testing will check each of the five components in S.2 independently, including consent rules and authorization, recording states and encrypted storage, transcription and summary generation, corrections and deletion, and grounded retrieval. Integration testing will verify the interfaces in S.3 by following a capture from the app and device through Processing, Memory and Retrieval, including invalid authorizations, interrupted transfers, provider outages and withdrawal of consent. User acceptance testing (UAT) will involve owners and recorded participants carrying out the scenarios in S.4, with office workers participating in the Ontario Meeting-mode pilot and students, professors and confidential practitioners evaluating the later modes. QA will record the expected and actual results, correct failures and repeat affected tests before HammerCorp accepts the relevant release; no Must Have requirement within its scope may fail.
+
+=== S.6.2 Fit criteria for non-functional requirements
+
+The following criteria define how each non-functional requirement in S.2 will be measured. The thresholds already specified in S.2 are retained. The number of test runs and test datasets below are proposed for verification and can be reviewed with HammerCorp before testing.
+
+*Authorization security [AUT-N1]:* Test the device with a valid authorization, then with expired, altered, and incorrectly signed authorizations, including attempts while offline. Inspect the device state and stored audio after each attempt. The fit criterion is that every invalid authorization is rejected and no audio is captured. A valid authorization must allow recording under the approved rule.
+
+*Authorization usability [AUT-N2]:* Ask 10 returning owners to prepare an Ontario Meeting-mode capture using a paired device and reviewed rule, starting the timer when the app is opened and stopping when the device is ready. Each owner must complete preparation within 60 seconds without skipping the consent check. Any longer run fails the fit criterion for that test.
+
+*Recording endurance [REC-N1]:* Fully charge the device, obtain valid authorization, and start a continuous recording with no external power or network connection. Use a known audio source to verify the resulting capture. The device must record for at least 10 consecutive hours on one charge without losing audio. Repeat on three prototype units when production hardware is available.
+
+*Discreet device design [REC-N2]:* Inspect the assembled device and weigh it on a calibrated scale. The device must weigh no more than 40 g and must have exactly one physical button, one status light, and no screen. These checks will be performed on the final hardware design rather than assuming the early prototype meets the weight limit.
+
+*Data protection [MEM-N1]:* Inspect encrypted local and backend storage, backups, network traffic, provider configuration, and contractual terms. All stored and transmitted Doty Items must be encrypted, all storage and processing for Canadian owners must remain in Canada, and no provider contract may permit training on conversations. Attempt to access storage and intercept a test transfer without the required credentials. No readable content may be exposed. QA and the privacy reviewer must verify the technical controls and provider documentation before accepting this requirement.
+
+*Complete deletion [MEM-N2]:* Create an item containing identifiable test phrases from two speakers. Delete one speaker’s words, then repeat with a whole item. Immediately after successful deletion, check audio, transcripts, summaries, active storage, and search results; the deleted material must no longer be available. Verify that a deletion receipt is generated and that backups no longer contain the deleted material within 30 days. Test a backup restoration to ensure deleted content cannot be made accessible again. A partial deletion must not be reported as complete.
+
+*Retrieval access control [RET-N1]:* Create two separate owner accounts containing distinct test phrases. Sign in as one owner, search for the other owner’s phrases, and try accessing the other owner’s item through the interface. Repeat after deleting an item or one participant’s words. No search result or answer may disclose content belonging to another owner or content that has been deleted.
+
+*Retrieval responsiveness [RET-N2]:* Prepare an owner account containing 500 Doty Items and submit 100 representative questions, including single-item searches and, when enabled, cross-item questions. Measure elapsed time from submitting each question to receiving the complete response. At least 95 of the 100 questions must receive an answer within 5 seconds. Timeouts and unanswered requests count as failures. Repeat the test after major changes to Retrieval.
+
+*Processing data residency [PROC-N1]:* Review cloud provider configuration and processing logs for captures belonging to Canadian owners. Every cloud processing job must run in a data centre physically located in Canada, including any retry or failover. Simulate an outage of the approved processing service. If processing cannot occur in the approved region, the capture must wait rather than be sent outside Canada.
+
+*Summary accuracy [PROC-N2]:* Prepare a set of 20 authorized test conversations with known decisions, action items, and open questions. Two reviewers will compare each highlighted item in the generated summary with its supporting transcript passage and audio, resolving any disagreement before marking the result. Every highlighted action item, decision, and question must accurately reflect the source; no invented commitment, incorrect attribution, or unsupported decision is acceptable. PROC-F2 tests will also check that the expected categories and links are present.
+
+=== S.6.3 Test case proposal
+
+The following five proposed tests focus on S.4.1, Prepare a Clinical/Legal capture session (UC1). This scenario is selected because recording a confidential conversation without the required consent is identified in S.4.1 as the most serious mistake Doty could make. It exercises the app’s authorization logic and the device’s independent check together. Clinical/Legal mode is outside the initial Ontario pilot in S.5, so these tests are intended for the full product before this mode is enabled.
+
+==== T1 – Valid Clinical/Legal authorization
+
+*Objective:* Verify the main success scenario, including explicit consent and a signed authorization.
+
+*Procedure:* Sign in as Nadia with the paired, charged device. Select Clinical/Legal mode, confirm it a second time, confirm Ontario, and have every required party provide consent using the QR process. Check the consent records and the authorization, then press the device button.
+
+*Expected result:* The app stores the required consent records before issuing a signed authorization valid for 30 minutes. The device shows that it is ready and starts recording only with that valid authorization.
+
+==== T2 – Manual jurisdiction and missing rule
+
+*Objective:* Verify that location failure does not bypass the reviewed consent rule (secondary scenarios 3a and 3b).
+
+*Procedure:* Disable phone location access. Select Ontario manually and check that its reviewed Clinical/Legal rule is shown. Repeat with a jurisdiction for which no reviewed rule exists, then attempt to start recording.
+
+*Expected result:* Manual confirmation is accepted when a reviewed rule exists. Without a reviewed rule, the app explains the refusal, issues no authorization, and the device records nothing.
+
+==== T3 – Alternative consent method
+
+*Objective:* Verify that a participant without a phone can provide explicit consent (secondary scenario 5a).
+
+*Procedure:* Prepare a Clinical/Legal session using the reviewed Ontario rule and complete both mode confirmations. Have the client give verbal consent instead of scanning the QR code; check the saved statement and time. Complete the remaining required consent records.
+
+*Expected result:* The app saves the verbal consent statement with its time. A signed authorization is issued only after every required consent record exists.
+
+==== T4 – Refusal or incomplete consent
+
+*Objective:* Verify that Clinical/Legal recording cannot begin without the required confirmations and explicit consent (secondary scenario 5b).
+
+*Procedure:* Start separate fresh sessions. In one, do not complete the second mode confirmation. In another, have one required participant refuse consent while the others agree. In each session, attempt to start recording.
+
+*Expected result:* Neither session receives an authorization. The device displays its refusal pattern and stores no audio.
+
+==== T5 – Expired or invalid authorization
+
+*Objective:* Verify the device’s security check, including secondary scenario 6a.
+
+*Procedure:* Prepare a valid authorization, wait until its 30-minute validity period expires, and press the device button. Repeat with an altered authorization and one not signed by the paired app. Finally, obtain a fresh valid authorization with the required consent records and retry.
+
+*Expected result:* Each invalid authorization is rejected and no audio is captured. After a fresh valid authorization is issued, the device can start recording.
+
+=== S.6.4 Traceability matrix for scenario S.4.1
+
+The matrix below connects the five tests in S.6.3 to the requirements defined in S.2. A requirement is linked only where the corresponding test directly checks its behavior. All five tests must pass before the Clinical/Legal authorization scenario is accepted.
+
+[cols="1,3,4",options="header"]
+|===
+|Test
+|Test description
+|Requirement ID
+
+|T1
+|Valid Clinical/Legal authorization
+|AUT-F1, AUT-F2, AUT-F3, AUT-F4, REC-F1
+
+|T2
+|Manual jurisdiction and missing rule
+|AUT-F1, AUT-F2, REC-F1
+
+|T3
+|Alternative consent method
+|AUT-F3, AUT-F4
+
+|T4
+|Refusal or incomplete consent
+|AUT-F3, AUT-F4, REC-F1
+
+|T5
+|Expired or invalid authorization
+|AUT-F4, AUT-N1, REC-F1
+
+|===
+
+The matrix covers AUT-F1 to AUT-F4, AUT-N1 and REC-F1, which are the requirements identified for S.4.1. AUT-N2 applies specifically to Meeting-mode preparation and is therefore measured separately in S.6.2. The consent-withdrawal part of AUT-F4 is covered by S.4.2 rather than by these pre-capture tests.
 
 {emptysec}

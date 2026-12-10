@@ -1,4 +1,4 @@
-Uzair Khan <khanu47@mcmaster.ca>; Muhib Ali <ali367@mcmaster.ca>; Author 3 <a3@mcmaster.ca>
+Uzair Khan <khanu47@mcmaster.ca>; Muhib Ali <ali367@mcmaster.ca>; Riken Allen <allen16@mcmaster.ca>
 :project-title: ACME Doty
 :course-number: SE/CS 3RA3
 :course-term: Fall 2026

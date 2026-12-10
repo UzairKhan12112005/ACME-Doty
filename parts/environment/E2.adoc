@@ -1,8 +1,13 @@
 [#e2,reftext=E.2]
 === (E.2) Components
 
-ifdef::env-draft[]
-TIP: _List of elements of the environment that may affect or be affected by the system and project. It includes other systems to which the system must be interfaced. These components may include existing systems, particularly software systems, with which the system will interact — by using their APIs (program interfaces), or by providing APIs to them, or both. These are interfaces provided to the system from the outside world. They are distinct from both: interfaces provided by the system to the outside world (<<s3>>); and technology elements that the system's development will require (<<p5>>)._  <<BM22>>
-endif::[]
+ACME Doty interacts with the following components outside its system boundary:
+
+* *Smartphone and Mobile Operating System:* The owner’s phone runs the companion app, provides the interface for selecting a mode and reviewing saved material, and manages the permissions and connectivity needed to exchange data with the recording device.
+* *Phone Location Services:* The smartphone’s location capability provides an initial suggestion of the recording jurisdiction. The owner must confirm or correct this location because the applicable recording rules depend on where the conversation takes place.
+* *Device-to-Phone Communication:* A local connection between the Doty device and the companion app delivers recording authorizations to the device and transfers encrypted audio to the phone when they reconnect.
+* *Speech-to-Text and AI Providers:* External processing services convert eligible recordings into speaker-labelled transcripts, summaries, and evidence-based answers. Their use is subject to the permissions of the selected mode, including restrictions on cloud processing in Clinical/Legal sessions.
+* *Regional Hosting and Storage Infrastructure:* External hosting and network services support secure processing, synchronization, and storage of Doty Items. These services must support the Canadian data-residency and confidentiality commitments specified by HammerCorp.
+* *Recording Policies and Legal Guidance:* Applicable laws, institutional rules, and guidance from qualified legal professionals supply the jurisdiction- and mode-dependent consent rules that the app uses to decide whether recording can proceed.
 
 {emptysec}

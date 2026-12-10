@@ -1,8 +1,13 @@
 [#e3,reftext=E.3]
 === (E.3) Constraints
 
-ifdef::env-draft[]
-TIP: _Obligations and limits imposed on the project and system by the environment. This chapter defines non-negotiable restrictions coming from the environment (business rules, physical laws, engineering decisions), which the development will have to take into account._  <<BM22>>
-endif::[]
+The operating environment imposes the following constraints on ACME Doty:
+
+* *Recording Consent and Jurisdiction:* Doty must obey the recording and privacy requirements that apply to the confirmed location and chosen mode. Recording must remain unavailable when a valid, reviewed consent rule is missing or the required permission has not been obtained.
+* *Institutional and Professional Policies:* Universities, employers, healthcare providers, and legal practitioners may impose recording or confidentiality restrictions beyond general legislation. Doty’s use must not override those external rules or professional obligations.
+* *Protection and Residency of Personal Data:* Recorded audio, transcripts, summaries, and related metadata may contain personal or confidential information. Their storage and transmission must satisfy the applicable privacy obligations and HammerCorp’s requirement for encryption, Canadian data storage, and no provider training on conversations.
+* *Clinical/Legal Processing Restrictions:* A Clinical/Legal capture requires a second mode confirmation. When its owner has not enabled cloud processing, the recording must not be sent to an external processing provider.
+* *Mobile and Network Dependencies:* The companion app must operate within the phone’s permissions, connection capabilities, and network availability. The recording device must still be able to store encrypted captures without internet access, with later transfer and processing dependent on connectivity.
+* *Physical Recording Device:* The product must fit the specified small, portable, one-button device with a single status light. Recording and pause states must remain visible to people nearby, and device storage and battery capacity limit uninterrupted use.
 
 {emptysec}

@@ -1,9 +1,35 @@
 [#e1,reftext=E.1]
 === (E.1) Glossary
+=== E.1.1 Vocabulary
 
-ifdef::env-draft[]
-TIP: _Clear and precise definitions of all the vocabulary specific to the application domain, including technical terms, words from ordinary language used in a special meaning, and acronyms. It introduces the terminology of the project; not just of the environment in the strict sense, but of all its parts._  <<BM22>>
-endif::[]
+The following terms are used throughout the ACME Doty! project.
+
+* *Capture:* A single recording session that starts and ends with the device button, including any pauses in between.
+* *Doty Item:* The record created from one capture, made up of its audio (when kept), its transcript with speaker names, its summary, and any corrections made by the owner.
+* *Mode:* The type of setting the owner selects before a capture (Meeting, Lecture, or Clinical/Legal), which decides the rules for consent, processing, storage, and sharing.
+* *Consent Record:* Proof of how and when a participant, or the professor in Lecture mode, agreed to be recorded, along with any later withdrawal of that agreement.
+* *Jurisdiction:* The province, state, or country whose recording and privacy laws apply to a capture, based on where the conversation takes place.
+* *Owner:* The person who owns and operates a Doty device and its companion app, selects the recording mode, and manages their saved conversations.
+* *Recorded Participant:* A person whose voice or words may appear in a capture, whether or not they own or control a Doty device.
+* *Recording Authorization:* A time-limited approval issued after the app checks the selected mode, confirmed jurisdiction, and required consent; the device must have this approval before it can begin recording.
+* *Consent Rule:* A recording permission requirement associated with a particular jurisdiction and mode, used to determine whose agreement is needed before a capture can begin.
+* *Consent Withdrawal:* A participant’s decision to revoke an earlier recording agreement, which may require stopping the capture and removing that participant’s recorded content.
+* *Transcript:* The written record of a capture’s speech, with speaker labels and marked passages when the speech-to-text service is uncertain.
+* *Summary:* A condensed account of a capture that identifies important points, decisions, actions, and open questions in the owner’s chosen language.
+* *Retention Rule:* The policy associated with a recording mode that determines how long a capture and its related records may be kept.
+* *Supporting Passage:* A portion of a corrected transcript linked to a summary point or search answer so that the owner can verify what was actually said.
+* *Deletion Receipt:* A confirmation record with a reference number documenting that a requested removal of a participant’s words has been completed.
+
+=== E.1.2 Domain Model
+
+The following domain relationships describe the people, conversations, and records handled by ACME Doty. The cardinalities describe the application domain rather than the internal software architecture.
+
+* *Owner (1) — Capture (0..&#42;):* One owner may create several captures, but each capture belongs to one owner. A capture records its mode, confirmed jurisdiction, start and end times, and current state.
+* *Capture (1) — Recorded Participant (1..&#42;):* A capture may contain the words of multiple recorded participants; one participant may appear in multiple captures.
+* *Capture (1) — Consent Record (1..&#42;):* A capture is associated with the consent evidence required by its mode and jurisdiction. Records identify the relevant participant or authorized person, the method of consent, and any later withdrawal.
+* *Capture (1) — Doty Item (0..1):* After the permitted processing steps, a capture can produce one Doty Item containing a transcript, summary, corrections, and retained audio where applicable.
+* *Doty Item (1) — Supporting Passage (0..&#42;):* A Doty Item contains transcript passages that can support summary statements or later answers; each displayed citation points back to the relevant part of that item.
+* *Recorded Participant (1) — Deletion Request (0..&#42;):* A participant may request removal of their contributions. A completed request produces a deletion receipt and updates the associated audio, transcript, summary, and search information.
 
 
 {emptysec}

@@ -1,8 +1,157 @@
 [#s5,reftext=S.5]
 === (S.5) Prioritization
 
-ifdef::env-draft[]
-TIP: _Classification of the behaviors, interfaces and scenarios (<<s2>>, <<s3>> and <<s4>>) by their degree of criticality. It is useful in particular if during the course of the project various pressures force the team to drop certain functions._  <<BM22>>
-endif::[]
+For the initial Ontario Pilot, the table below applies MoSCoW prioritization to the requirements outlined in S.2. The scope of the pilot includes: Meeting-mode recordings, transcription and summarization in English, and answering questions from one saved recording. The priorities reflect digital safety and privacy for recorded participants and what functionality the pilot requires.
+
+As DOTY will be used in sensitive settings, maintaining user trust is of utmost importance. All requirements related to data privacy, data residency, and recording authorization were given “Must Have” priority for the initial pilot.
+
+[cols="2,8,3,6",options="header"]
+|===
+|ID
+|Brief Description
+|MoSCoW priority
+|Reasoning
+
+|AUT-F1
+|The app shall suggest jurisdiction and the owner must confirm or correct before recording.
+|Must Have
+|The pilot needs to confirm Ontario before using the reviewed Ontario Meeting-mode consent rule.
+
+|AUT-F2
+|The app shall use a consent rule according to current mode and jurisdiction and refuse recording if no such rule exists.
+|Must Have
+|The app needs a reviewed rule to decide whether the recording can start.
+
+|AUT-F3
+|The app shall gather and store consent records from every required participant according to the current consent rule.
+|Must Have
+|The pilot needs evidence that the Meeting-mode consent requirements were met before recording.
+
+|AUT-F4
+|The app shall issue a 30 minute timed signed authorization only once the consent rule is fully met. All consent withdrawals shall be recorded.
+|Must Have
+|The recorder needs permission it can verify offline, and Doty needs a record when consent is withdrawn.
+
+|AUT-N1
+|The device shall reject all invalid recording authorizations.
+|Must Have
+|An invalid signed authorization must fail the check.
+
+|AUT-N2
+|A returning owner shall be able to prepare a meeting-mode recording in 60 seconds from opening the app to a ready device.
+|Could Have
+|Core functionality and data privacy are the highest priority for this pilot. Speed can always be improved in the future.
+
+|REC-F1
+|The device shall only record with proper authorization. Otherwise, the light should blink a refusal pattern and recording should not start.
+|Must Have
+|The recorder enforces permission and notifies the owner when recording was refused.
+
+|REC-F2
+|The button shall control the device according to device state and how long it has been held. The status light should coincide with the state of the device.
+|Must Have
+|Owners need to start, pause, resume, and stop the prototype. Participants need to know when the device is recording
+
+|REC-F3
+|The device shall store encrypted recording files locally without needing a network connection.
+|Must Have
+|The pilot is meant to show that DOTY can capture a conversation without an internet connection and protect the audio on the device.
+
+|REC-F4
+|The device shall send completed captures to the DOTY app and erase local recordings after it has been successfully uploaded.
+|Must Have
+|The app needs the recording for the rest of the workflow. Waiting for confirmation protects against losing the capture during transfer.
+
+|REC-N1
+|The device shall be able to record for at least 10 hours consecutively without an external power source.
+|Won’t have
+|The pilot can use shorter test recordings for proof of concept
+
+|REC-N2
+|The device shall weigh no more than 40g and have exactly one button, one status light, and no screen.
+|Could Have
+|The button and light requirements can be met for the pilot. Weight and size requirements can be updated in a future prototype.
+
+|MEM-F1
+|All edits to transcripts, summaries shall be saved. These files shall be exported as text or Word files if the mode allows. Clinical/Legal exports shall be recorded for auditing purposes.
+|Must Have +
+Corrections only
+|The pilot includes reviewing and correcting saved items. Export is planned for a later prototype, and Clinical/Legal mode will not be included in this pilot.
+
+|MEM-F2
+|Memory shall apply the appropriate retention rules for each mode. All deletions shall produce a deletion receipt.
+|Must Have +
+Meeting Mode
+|The pilot needs Meeting-mode retention, removal on request, and deletion receipts. Other modes will not be included in this pilot
+
+|MEM-N1
+|All Doty files shall be encrypted when stored and transmitted. Data from Canadian owners shall only be stored and processed in Canada. No AI training shall occur using DOTY recordings.
+|Must Have
+|The pilot stores recordings and uses cloud processing, so these protections need to be in place from the first recording.
+
+|MEM-N2
+|All deletions shall be removed from all active storage and the search index immediate. Backups shall be deleted within 30 days.
+|Must Have
+|Prioritizing participant privacy, deleted material needs to stop appearing in saved items and answers, and backups must follow the stated 30-day deadline.
+
+|RET-F1
+|Retrieval shall search for words and topics within the selected DOTY files, ensuring the most up to date version is being searched.
+|Must Have +
+One File
+|The pilot needs to find evidence in a selected recording and respect corrections for at least one file for MVP.
+
+|RET-F2
+|All answers to plain language questions shall link to at least one supporting passage.
+|Must Have
+|Evidence-backed answers are a main goal of the pilot. Users need to be able to trust what DOTY says.
+
+|RET-F3
+|If an answer has no supporting passages or there is conflicting evidence, the user shall be notified that the answer is uncertain.
+|Must Have
+|The pilot needs to show that DOTY can handle an unsupported question without presenting a guess as fact.
+
+|RET-F4
+|Selecting a supporting passage for an answer shall open that moment in the transcript and play the matching audio recording.
+|Should Have
+|The pilot should offer cited text and playback. Jumping to a section will help speed up testing but not completely required.
+
+|RET-N1
+|Search scope shall only include files from the signed-in owner. Deleted content shall never appear.
+|Must Have
+|Searches and answers must respect both owner access and deletion decisions.
+
+|RET-N2
+|For an owner with up to 500 Doty Items, 95% of questions shall receive an answer within 5 seconds.
+|Should Have
+|It is most important that the pilot can demonstrate accurate answers. Speed can be improved in future prototypes.
+
+|PROC-F1
+|Transcripts produced shall include speaker labels and keep the same languages which were spoken. Passages in which audio is unclear shall be flagged instead of guessed.
+|Must Have +
+English
+|The pilot needs usable transcripts for review and retrieval. Support for other languages will not be included in this pilot
+
+|PROC-F2
+|A summary shall be produced in the owner’s chosen language. The summary shall include key points, decisions, action items, and open questions each with a supporting passage.
+|Must Have +
+English
+|The summary is a main feature of DOTY. Support for other languages will not be included in this pilot
+
+|PROC-F3
+|Clinical/Legal captures shall only be processed when the owner has explicitly turned on cloud processing for that capture.
+|Won’t Have
+|Clinical and Legal modes will not be included in this pilot
+
+|PROC-N1
+|When cloud processing is enabled for a Canadian owner, the audio shall be processed in a data centre physically located in Canada.
+|Must Have
+|Data privacy and residency is a priority for this pilot.
+
+|PROC-N2
+|All action items, decisions, and questions highlighted in the summary must accurately reflect what was said in the conversation and/or what is written in the transcript.
+|Must Have
+|The pilot needs to demonstrate that DOTY can summarize a conversation without misrepresenting what was actually said.
+
+|===
 
 {emptysec}

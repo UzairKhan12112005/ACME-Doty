@@ -41,7 +41,7 @@ ifdef::author_3[]
 
 Contact: {email_3}
 
-// Add a short, accurate biography if required.
+Riken Allen is a third-year Software Engineering student at McMaster University, expected to graduate in 2029. He has experience in Java, Python, C, C++, web stack, and assembly, with an interest in cyber security, machine learning, and video games. His projects include developing mods for games, an AI-powered sentiment tracker for real estate investing, and a KPI dashboard for tracking steel production. 
 
 endif::[]
 

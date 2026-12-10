@@ -10,6 +10,6 @@
 | **<<s2>>** | | | | |
 | **<<s3>>** | V3 | Muhib Ali | December 10, 2026 | Riken Allen | December 10, 2026
 | **<<s4>>** | V3 | Muhib Ali | December 10, 2026 | Uzair Khan | December 10, 2026
-| **<<s5>>** | | | | |
-| **<<s6>>** | | | | |
+| **<<s5>>** | V3 | Riken Allen | December 10, 2026 | Muhib Ali | December 10, 2026
+| **<<s6>>** | V3 | Riken Allen | December 10, 2026 | Uzair Khan | December 10, 2026
 |===
