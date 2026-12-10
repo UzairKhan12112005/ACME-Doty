@@ -11,4 +11,4 @@
 |===
 
 .Figure S.1a - UML Component diagram illustrating the relationships between business components.
-image::models/doty-components.png[UML Component diagram,431,391]
+image::../../models/doty-components.png[]
