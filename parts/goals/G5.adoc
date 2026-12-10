@@ -1,13 +1,64 @@
 [#g5,reftext=G.5]
 === (G.5) High-level usage scenarios
 
-ifdef::env-draft[]
-TIP: _Fundamental usage paths through the system. It presents the main scenarios (use cases) that the system should cover. The scenarios chosen for appearing here, in the Goals book, should only be the **main usage patterns**, without details such as special and erroneous cases; they should be stated in user terms only, independently of the system's structure. Detailed usage scenarios, taking into account system details and special cases, will appear in the System book (<<s4>>)._  <<BM22>>
-endif::[]
+We identified six principal use cases. Four of them follow the four steps of the vision (capture, understand, remember, and retrieve), and the other two cover consent before recording and deletion on request. Collecting consent is included in UC1, and handling a withdrawal of consent extends UC2. Both are described in more detail in S.4.
 
-.High Level use cases diagram
-image::models/use_case.svg[scale=70%,align="center"]
+[caption=""]
+.Figure G.5: Use case diagram for ACME Doty
+image::models/use_case_doty.png[Figure G.5,width=90%,align="center"]
 
-{emptysec}
 
+*UC1: Prepare a capture session (Owner)*
+
+* The owner opens the companion app and selects the mode for the upcoming conversation.
+* The app suggests the location based on the phone's position, and the owner confirms or corrects it.
+* The app looks up the consent rules for this mode and location, and it refuses to continue if no rules exist for them.
+* If the session is in Clinical/Legal mode, the owner is asked to confirm the mode a second time.
+* The app collects the required consent from the participants.
+* The app sends a signed authorization with a time limit to the device, which is now ready to record.
+
+*UC2: Capture a conversation (Owner)*
+
+* The owner presses the device button once.
+* The device checks that it has a valid authorization, starts recording, and turns its light solid red.
+* The device stores the encrypted audio on the device itself without needing an internet connection.
+* The owner can press the button again to pause or resume, and the light turns amber while recording is paused.
+* The owner holds the button down to end the recording.
+* The device sends the recording to the companion app the next time they are connected.
+
+*UC3: Process a capture (Owner, speech-to-text and AI provider)*
+
+* The app receives the recording and checks which mode it was made in.
+* If the mode is Clinical/Legal and cloud processing has not been turned on, the app keeps the audio on the phone and processing stops there.
+* Otherwise, the app uploads the encrypted audio to the Processing Service in the owner's region.
+* The Processing Service creates a transcript that shows each speaker and language, and it flags passages it is unsure about.
+* The Processing Service creates a summary in the owner's chosen language with the decisions, action items, and open questions.
+* The Memory Service stores the new Doty Item, applies the retention rule for its mode, and notifies the owner.
+
+*UC4: Review and correct a Doty Item (Owner)*
+
+* The owner opens a Doty Item in the app.
+* The owner reads the summary and transcript and can play back any part of the recording.
+* The owner replaces generic speaker labels with the real names of the speakers.
+* The owner corrects a flagged passage or a summary point that is wrong.
+* The Memory Service saves the correction and updates the search index.
+* Any later searches and answers use the corrected version.
+
+*UC5: Ask questions about captures (Owner, AI provider)*
+
+* The owner types a question and chooses whether to search one recording or all of them.
+* The Retrieval Service finds the passages that relate to the question in the corrected Doty Items.
+* The Retrieval Service writes an answer using only those passages.
+* The app shows the answer along with links to each passage it is based on.
+* If the passages do not support an answer, Doty says so instead of making one up.
+* The owner can tap a link to jump to that moment in the transcript and audio.
+
+*UC6: Fulfill a deletion request (Owner, Recorded participant)*
+
+* A recorded participant asks the owner to delete their words from a recording.
+* The owner opens the Doty Item and chooses to delete the words of that participant.
+* The Memory Service removes that participant's words from the transcript, the audio, and the search index.
+* The Processing Service creates a new summary without the deleted content.
+* The Memory Service creates a deletion receipt with a reference number for the audit trail.
+* The owner shares the receipt with the participant as confirmation.
 
