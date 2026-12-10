@@ -1,7 +1,7 @@
-Author 1 <a1@mcmaster.ca>; Author 2 <a2@mcmaster.ca>; Author 3 <a3@mcmaster.ca>
-:project-title: Our Awesome Project
+Author 1 <khanu47@mcmaster.ca>; Author 2 <a2@mcmaster.ca>; Author 3 <a3@mcmaster.ca>
+:project-title: ACME Doty
 :course-number: SE/CS 3RA3
 :course-term: Fall 2026
-:revnumber: 1
-:milestone: 1
+:revnumber: 3
+:milestone: 3
 :env-draft: // Comment this variable to disable draft mode
