@@ -1,8 +1,185 @@
 [#s4,reftext=S.4]
 === (S.4) Detailed usage scenarios
 
-ifdef::env-draft[]
-TIP: _Examples of interaction between the environment (or human users) and the system, expressed as user stories. Such scenarios are not by themselves a substitute for precise descriptions of functionality (<<s3>>), but provide an important complement by specifying cases that these behavior descriptions must support; they also serve as a basis for developing test cases. The scenarios most relevant for stakeholders are given in chapter <<g5>> in the Goals book, at a general level, as use cases; in contrast, <<s4>> can refer to system components and functionality (from other chapters of the System book) as well as special and erroneous cases, and introduce more specific scenarios._  <<BM22>>
-endif::[]
+The five scenarios below were chosen because each one exercises a different business component from S.1 and covers the situations where a failure would most damage trust in Doty. They refine the use cases in G.5 and use the stakeholders from G.7 as actors.
 
-{emptysec}
+==== S.4.1 Prepare a Clinical/Legal capture session (UC1)
+
+[width="100%",cols="25%,75%"]
+|===
+|*Name* |Prepare a Clinical/Legal capture session
+|*Context* |Nadia, a family lawyer, is about to meet a client and wants Doty to record the meeting under the Clinical/Legal rules.
+|*Primary actor* |Confidential practitioner (Nadia)
+|*Supporting actors* |Client (recorded participant), whose consent and privacy must be protected, and the Doty device
+|*Precondition* |Nadia is signed in to the app, the device is paired and charged, and the phone is nearby.
+|*Minimal postcondition* |No audio is recorded unless every party has given explicit consent that is recorded.
+|*Success postcondition* |A consent record exists for every party, and the device holds a signed authorization for a Clinical/Legal capture.
+|*Trigger* |Nadia taps "New capture" in the app.
+|*Main success scenario* a|
+[arabic]
+. Nadia selects Clinical/Legal mode.
+. The app asks Nadia to confirm the mode a second time, and she confirms.
+. The app suggests "Ontario, Canada" based on the phone's location, and Nadia confirms it.
+. The app shows that every party must give explicit consent that is recorded.
+. The client scans the QR code and confirms on their own phone, and the app saves a consent record.
+. The app sends a signed 30-minute authorization to the device, which shows that it is ready.
+
+|*Secondary scenarios* a|
+3a. The location is not available, so Nadia selects the jurisdiction manually.
+
+3b. No reviewed rule exists for the jurisdiction, so the app refuses and explains why. The use case ends.
+
+5a. The client does not have a phone, so the client says out loud that they agree, and the app saves the statement with the time.
+
+5b. The client refuses, so the app does not issue an authorization. The use case ends.
+
+6a. The authorization expires before recording starts, so Nadia must repeat step 6.
+
+|*Non-functional requirements* |AUT-N1: The device rejects any expired or altered authorization.
+|*Other information* |Requirements: AUT-F1 to AUT-F4, REC-F1. Illustrated by Figure S.4a.
+|===
+
+*Why this scenario is important:* Recording a confidential meeting under the wrong rules is the most serious mistake Doty could make, and the customer asked for strong protection against it. This scenario tests the Authorization requirements and the device's own check together. It is also what allows Doty into clinical and legal settings, which is why F2 is one of the two most important requirements in G.4.
+
+[caption=""]
+.Figure S.4a: Activity diagram for preparing and starting a capture with consent
+image::models/activity_uc1_prepare_capture.png[Figure S.4a,width=55%,align="center"]
+
+*How the diagram helps:* The swimlanes show that every decision about consent is made on the phone before the device is involved, and that the device then performs one last check of its own. The two refusal paths also show that there is no way to go from selecting a mode to recording audio without collecting consent, which is hard to see from the list of steps alone.
+
+==== S.4.2 Capture a meeting and handle a withdrawal (UC2)
+
+[width="100%",cols="25%,75%"]
+|===
+|*Name* |Capture a meeting conversation
+|*Context* |Sasha records a weekly planning meeting in Meeting mode after preparing the session.
+|*Primary actor* |Office worker (Sasha)
+|*Supporting actors* |Coworkers such as Omar (recorded participants), who must be able to see that Doty is recording and to withdraw their consent, and the Doty device
+|*Precondition* |The device holds a valid Meeting-mode authorization.
+|*Minimal postcondition* |Audio is never kept for a participant who withdrew their consent.
+|*Success postcondition* |A complete encrypted capture is stored on the device and is ready to be sent to the app.
+|*Trigger* |Sasha presses the device button once.
+|*Main success scenario* a|
+[arabic]
+. The device checks the authorization and starts recording, and the light turns solid red.
+. The device stores the encrypted audio on the device during the meeting.
+. Sasha presses the button to pause during an off-the-record comment, and the light turns amber.
+. Sasha presses the button again to resume, and the light turns red.
+. Sasha holds the button for two seconds to end the capture.
+. The device sends the capture to the app when they are connected and erases it once the app confirms.
+
+|*Secondary scenarios* a|
+1a. There is no valid authorization, so the device blinks its refusal pattern and records nothing.
+
+2a. Omar withdraws his consent. Sasha pauses and marks the withdrawal in the app. The capture either stops or resumes after Omar leaves, and his words are deleted when the capture is processed (Figure S.4b).
+
+2b. The battery is low, so the light warns Sasha, and the capture ends safely and is kept.
+
+|*Non-functional requirements* |REC-N1: The device records continuously for at least 10 hours on one charge.
+|*Other information* |Requirements: REC-F1 to REC-F4, AUT-F4, MEM-F2. The withdrawal extension is illustrated by Figure S.4b.
+|===
+
+*Why this scenario is important:* This is the scenario owners will go through most often, and the promise of setting Doty down and forgetting about it depends on it working without any interaction. It also includes the case where someone withdraws their consent, which the customer left for our team to design. If it fails, the record is either lost or keeps words that someone took back.
+
+[caption=""]
+.Figure S.4b: Activity diagram for handling a withdrawal of consent during a capture
+image::models/activity_uc2_withdrawal.png[Figure S.4b,width=65%,align="center"]
+
+*How the diagram helps:* A withdrawal involves four different parties, and the swimlanes show who acts at each step. The decision points make it clear that the result depends on the mode: in Clinical/Legal mode the whole capture is erased, while in the other modes only the participant's words are removed. This is the choice the customer asked us to justify.
+
+==== S.4.3 Process a bilingual lecture capture (UC3)
+
+[width="100%",cols="25%,75%"]
+|===
+|*Name* |Process a capture
+|*Context* |Sheela recorded one of Sheldon's lectures, in which he switches between English and French.
+|*Primary actor* |Student (Sheela)
+|*Supporting actors* |Professor (Sheldon), who gave permission for the recording, and the speech-to-text and AI providers, which must not train on the data and must store it in the required region
+|*Precondition* |Sheldon gave permission in the app, the capture has been sent to the app, and the phone is connected to the internet.
+|*Minimal postcondition* |Audio is only sent to providers and regions that are allowed for the owner's jurisdiction.
+|*Success postcondition* |A Doty Item with a transcript and an English summary is available, and a deletion prompt is scheduled for the end of the term.
+|*Trigger* |The app receives a completed Lecture-mode capture.
+|*Main success scenario* a|
+[arabic]
+. The app uploads the encrypted audio to Processing in Canada.
+. Processing creates a transcript that shows each speaker and keeps each sentence in English or French as it was spoken.
+. Processing flags two passages it is not confident about as uncertain.
+. Processing creates a summary in English, Sheela's chosen language, with the key points and open questions.
+. Memory stores the Doty Item and schedules the deletion prompt for the end of the term.
+. The app notifies Sheela that the item is ready.
+
+|*Secondary scenarios* a|
+1a. There is no internet connection, so the capture waits in the app and is uploaded when the connection returns.
+
+2a. The provider is not available, so processing is tried again later. The audio is never sent to a provider that does not meet the data rules.
+
+|*Non-functional requirements* |PROC-N1: The audio is processed in a data centre in Canada.
+|*Other information* |Requirements: PROC-F1, PROC-F2, MEM-F2, MEM-N1. The customer noted that switching between languages is common in Montreal meetings and classrooms.
+|===
+
+*Why this scenario is important:* Processing is the step where audio becomes useful information, and it is also where data leaves the owner's devices, so it carries the most risk for privacy. The bilingual case tests the language requirement, which is unusual and easy to get wrong. Flagging uncertain passages at this stage is also what keeps the later answers accurate.
+
+==== S.4.4 Ask a question across meetings (UC5)
+
+[width="100%",cols="25%,75%"]
+|===
+|*Name* |Ask questions about captures
+|*Context* |A week later, Sasha needs to remember what her team agreed about the budget across several meetings.
+|*Primary actor* |Office worker (Sasha)
+|*Supporting actors* |AI provider, and coworkers, whose words must not be misrepresented
+|*Precondition* |Sasha has at least one processed Meeting-mode Doty Item.
+|*Minimal postcondition* |No answer is shown without links to its supporting passages, and nothing is made up.
+|*Success postcondition* |Sasha sees an answer with links to its supporting passages and can open each one.
+|*Trigger* |Sasha asks "What did we agree about the budget?" and chooses to search all of her Meeting captures.
+|*Main success scenario* a|
+[arabic]
+. Retrieval searches the corrected Doty Items that Sasha selected.
+. Retrieval selects the passages about decisions on the budget.
+. Retrieval writes an answer using only those passages.
+. The app shows the answer with links to its supporting passages [1] to [3].
+. The app also states that no decision was recorded on a related open question.
+. Sasha taps a link and hears the moment the decision was made.
+
+|*Secondary scenarios* a|
+2a. No passages relate to the question, so Doty answers that it found nothing on the topic.
+
+3a. The passages disagree with each other, so Doty shows both with their links and marks the answer as uncertain.
+
+|*Non-functional requirements* |RET-N2: 95% of questions are answered within 5 seconds.
+|*Other information* |Requirements: RET-F1 to RET-F4, RET-N1. The customer confirmed that Doty does not give advice beyond what was discussed.
+|===
+
+*Why this scenario is important:* Retrieving information was chosen as one of the two most important functionalities in G.4 because it is the feature owners will use most often. It is also where an AI system could damage trust by saying that someone made a commitment they never made. This is why links to supporting passages and clear warnings about uncertainty are part of the scenario itself.
+
+==== S.4.5 Fulfill a participant's deletion request (UC6)
+
+[width="100%",cols="25%,75%"]
+|===
+|*Name* |Fulfill a deletion request
+|*Context* |Omar asks Sasha to delete what he said during a brainstorming meeting.
+|*Primary actor* |Office worker (Sasha)
+|*Supporting actors* |Recorded participant (Omar), whose request must be fully respected
+|*Precondition* |The Doty Item exists, and Omar is identified as one of its speakers.
+|*Minimal postcondition* |A partial deletion is never reported as complete, and flagging content never counts as deleting it.
+|*Success postcondition* |Omar's words are removed from the audio, transcript, summary, and search index, and a deletion receipt exists.
+|*Trigger* |Sasha chooses to delete Omar's words from the Doty Item.
+|*Main success scenario* a|
+[arabic]
+. The app asks Sasha to confirm the deletion and warns her that it cannot be undone.
+. Memory removes Omar's words from the transcript and silences them in the audio.
+. Memory removes them from the search index.
+. Processing creates a new summary without them.
+. Memory creates a deletion receipt with a reference number for the audit trail.
+. Sasha sends the receipt to Omar.
+
+|*Secondary scenarios* a|
+2a. Omar often spoke at the same time as others, so Sasha may choose to delete the whole Doty Item instead.
+
+4a. The item was already exported, so the app reminds Sasha that exported copies must be deleted by hand.
+
+|*Non-functional requirements* |MEM-N2: The deleted words are removed from backups within 30 days.
+|*Other information* |Requirements: MEM-F2, MEM-N2, RET-N1. The customer confirmed that recorded participants cannot access Doty directly and must make their requests through the owner.
+|===
+
+*Why this scenario is important:* This scenario is what makes Doty trustworthy for people who never bought one. The customer made it clear that only flagging content does not count as deleting it. Deleting only one participant's words keeps the record useful for everyone else while fully respecting the request, which balances the goals of the owner and the participant.
+
