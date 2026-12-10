@@ -31,6 +31,8 @@ Contact: {email_2}
 
 // Add a short, accurate biography if required.
 
+Muhib Ali is a third-year Software Engineering and Management Co-op student at McMaster University, expected to graduate in 2029. He has experience in Java, C, C++, Python, and JavaScript, with an interest in software design, embedded systems, and full-stack development. His projects include an ESP32-based smart lock, an F1 race strategy simulator, and an AI-powered mock interview platform, and he has built projects at hackathons such as DeltaHacks. As co-founder of a small business, he also brings experience in leading a team, working with stakeholders, and turning requirements into a product.
+
 endif::[]
 
 ifdef::author_3[]
