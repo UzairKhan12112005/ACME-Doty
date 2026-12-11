@@ -1,3 +1,4 @@
+[#p2,reftext=P.2]
 === (P.2) Imposed technical choices
 
 * *Device, Companion App, and Backend Architecture:* Doty uses a dedicated physical recording device with one button, one visible status light, and sufficient battery and local storage for a full working day of offline capture (F1, N2). The companion app prepares captures and provides the owner interface, while backend services perform permitted processing, storage, and retrieval after recording ends (G.1, G.6).
