@@ -10,4 +10,3 @@ The operating environment imposes the following constraints on ACME Doty:
 * *Mobile and Network Dependencies:* The companion app must operate within the phone’s permissions, connection capabilities, and network availability. The recording device must still be able to store encrypted captures without internet access, with later transfer and processing dependent on connectivity.
 * *Physical Recording Device:* The product must fit the specified small, portable, one-button device with a single status light. Recording and pause states must remain visible to people nearby, and device storage and battery capacity limit uninterrupted use.
 
-{emptysec}
