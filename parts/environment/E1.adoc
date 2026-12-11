@@ -32,4 +32,3 @@ The following domain relationships describe the people, conversations, and recor
 * *Recorded Participant (1) — Deletion Request (0..&#42;):* A participant may request removal of their contributions. A completed request produces a deletion receipt and updates the associated audio, transcript, summary, and search information.
 
 
-{emptysec}
