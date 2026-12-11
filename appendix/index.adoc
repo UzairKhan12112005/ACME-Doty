@@ -1,4 +1,4 @@
 // Project appendices
 include::A_security.adoc[]
 
-include::A_ai_disclosure.adoc[]
+include::index.adoc[]
