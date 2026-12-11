@@ -1,3 +1,4 @@
+[#p4,reftext=P.4]
 === (P.4) Tasks and deliverables
 
 The following backlog breaks the four epics of Sprint 1 into user stories. Business value is rated from 1 to 5, where 5 is essential to the MVP, 3 is useful but not essential, and 1 has the lowest value. The technical estimate uses relative story points (1, 2, 3, 5, 8, and 13), where a larger number represents greater effort, complexity, or uncertainty. These are initial estimates and will be revised with the development team.
