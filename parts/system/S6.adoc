@@ -107,4 +107,3 @@ The matrix below connects the five tests in S.6.3 to the requirements defined in
 
 The matrix covers AUT-F1 to AUT-F4, AUT-N1 and REC-F1, which are the requirements identified for S.4.1. AUT-N2 applies specifically to Meeting-mode preparation and is therefore measured separately in S.6.2. The consent-withdrawal part of AUT-F4 is covered by S.4.2 rather than by these pre-capture tests.
 
-{emptysec}
