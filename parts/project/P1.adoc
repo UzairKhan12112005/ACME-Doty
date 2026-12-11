@@ -1,3 +1,4 @@
+[#p1,reftext=P.1]
 === (P.1) Roles and personnel
 
 * *Product Owner and UI/UX Lead:* Represents HammerCorp and the stakeholders in G.7, maintains the backlog, prioritizes features, and confirms that releases meet the intended goals. This role also oversees accessible consent, recording, and review interfaces.
