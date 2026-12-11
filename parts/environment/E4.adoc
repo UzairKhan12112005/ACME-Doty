@@ -10,5 +10,4 @@ The project assumes the following conditions will hold in the environment where 
 * *Intermittent Connectivity for Processing:* An internet connection may be unavailable during a conversation, but the owner can reconnect the device and phone afterward, and the external services needed for permitted transcription and retrieval can be reached at a later time.
 * *Review of AI-Generated Content:* Owners understand that transcripts, summaries, and answers can contain mistakes and will check supporting audio or transcript passages and correct errors before relying on important information.
 
-{emptysec}
 
