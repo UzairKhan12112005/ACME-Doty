@@ -6,8 +6,8 @@
 |===
 |Section | Version | Lead | Delivered | Reviewer | Approved
 
-| **<<s1>>** | | | | |
-| **<<s2>>** | | | | |
+| **<<s1>>** | V3 | Uzair Khan | December 10, 2026 | Riken Allen | December 10, 2026
+| **<<s2>>** | V3 | Uzair Khan | December 10, 2026 | Muhib Ali | December 10, 2026
 | **<<s3>>** | V3 | Muhib Ali | December 10, 2026 | Riken Allen | December 10, 2026
 | **<<s4>>** | V3 | Muhib Ali | December 10, 2026 | Uzair Khan | December 10, 2026
 | **<<s5>>** | V3 | Riken Allen | December 10, 2026 | Muhib Ali | December 10, 2026
