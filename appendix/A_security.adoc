@@ -1,0 +1,35 @@
+[appendix]
+== Security Considerations
+
+=== Compliance with PIPEDA
+
+// Team: write your own justification for each principle, using existing requirement IDs and Tutorial 11.
+
+==== Accountability
+// Who is responsible? What evidence demonstrates accountability?
+==== Identifying Purposes
+// When and how are recording purposes communicated?
+==== Consent
+// How are mode, jurisdiction, consent and withdrawal handled?
+==== Limiting Collection
+// Which data is necessary, and what is excluded?
+==== Limiting Use, Disclosure, and Retention
+// How do purpose, sharing, retention and deletion rules interact?
+==== Accuracy
+// How are errors in transcripts and summaries corrected?
+==== Safeguards
+// What controls protect information, including offline data?
+==== Openness
+// What information about privacy practices is accessible?
+==== Individual Access
+// How can an individual access and challenge their information?
+==== Challenging Compliance
+// How can complaints be raised and resolved?
+
+=== Security Property Assessment
+
+==== Integrity
+// Write one paragraph explaining integrity mechanisms, threats and evidence; link to existing requirements.
+
+==== Availability
+// Write one paragraph explaining availability mechanisms, failure recovery and evidence; link to existing requirements.
