@@ -1,6 +1,6 @@
 [#e1,reftext=E.1]
 === (E.1) Glossary
-=== E.1.1 Vocabulary
+==== E.1.1 Vocabulary
 
 The following terms are used throughout the ACME Doty! project.
 
@@ -20,7 +20,7 @@ The following terms are used throughout the ACME Doty! project.
 * *Supporting Passage:* A portion of a corrected transcript linked to a summary point or search answer so that the owner can verify what was actually said.
 * *Deletion Receipt:* A confirmation record with a reference number documenting that a requested removal of a participant’s words has been completed.
 
-=== E.1.2 Domain Model
+==== E.1.2 Domain Model
 
 The following domain relationships describe the people, conversations, and records handled by ACME Doty. The cardinalities describe the application domain rather than the internal software architecture.
 
@@ -31,4 +31,6 @@ The following domain relationships describe the people, conversations, and recor
 * *Doty Item (1) — Supporting Passage (0..&#42;):* A Doty Item contains transcript passages that can support summary statements or later answers; each displayed citation points back to the relevant part of that item.
 * *Recorded Participant (1) — Deletion Request (0..&#42;):* A participant may request removal of their contributions. A completed request produces a deletion receipt and updates the associated audio, transcript, summary, and search information.
 
-
+[caption=""]
+.Figure E.1: ACME Doty domain model
+image::models/domain_model.png[ACME Doty domain model,width=100%,align="center"]
