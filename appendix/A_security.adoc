@@ -3,33 +3,56 @@
 
 === Compliance with PIPEDA
 
-// Team: write your own justification for each principle, using existing requirement IDs and Tutorial 11.
+The following assessment relates the ten fair information principles of PIPEDA to the proposed ACME Doty design in G.4, E.3, S.2 and S.4. It describes planned protections rather than claiming that the product has already been implemented or certified as compliant. The applicable recording and privacy obligations also depend on the jurisdiction and setting.
 
 ==== Accountability
-// Who is responsible? What evidence demonstrates accountability?
+
+HammerCorp is responsible for the handling of personal information by Doty and its service providers. P.1 identifies privacy, legal and security specialists who review consent rules and oversee protection of stored information, while AUT-F3 and AUT-F4 establish consent evidence and MEM-F1 and MEM-F2 provide export audit records and deletion receipts. These records support investigation of privacy incidents and verification of decisions. A designated accountable privacy contact and a formal process for reviewing provider compliance are organizational details still to be confirmed.
+
 ==== Identifying Purposes
-// When and how are recording purposes communicated?
+
+The purpose of collecting conversation data is to create an authorized record, produce transcripts and summaries, and allow the owner to retrieve information from previous conversations. AUT-F1 to AUT-F3 require the recording setting and jurisdiction to be established before capture, and S.4.1 describes presenting the applicable consent requirements. The status light in REC-F2 makes active capture visible. These controls support transparency before recording, although a complete notice explaining collection, processing, retention and disclosure to participants is not explicitly specified in S.2.
+
 ==== Consent
-// How are mode, jurisdiction, consent and withdrawal handled?
+
+Doty applies the reviewed consent rule associated with the selected mode and confirmed jurisdiction instead of treating every conversation in the same way. AUT-F2 to AUT-F4 provide for mode-specific consent records and a signed authorization, and AUT-N1 and REC-F1 prevent recording when authorization is invalid. Clinical/Legal mode requires explicit agreement from every party and a second mode confirmation. Withdrawal is addressed in S.4.2 through stopping or pausing capture and removing affected content, with MEM-F2 supporting deletion. These mechanisms support consent but remain subject to legal review of each rule and the information given to participants.
+
 ==== Limiting Collection
-// Which data is necessary, and what is excluded?
+
+Doty is intended to collect conversation audio and the associated information needed for authorized capture, processing and retrieval, such as consent evidence and the confirmed recording jurisdiction. REC-F1 prevents capture before authorization and REC-F2 gives the owner direct control over starting, pausing and ending the recording. PROC-F3 restricts processing of Clinical/Legal captures when cloud processing has not been enabled. The limited product scope in G.6 and the prohibition on provider training in MEM-N1 further support purpose-based collection and use. A detailed inventory of collected metadata would be needed to demonstrate that every field is necessary.
+
 ==== Limiting Use, Disclosure, and Retention
-// How do purpose, sharing, retention and deletion rules interact?
+
+MEM-F1 restricts export according to the selected mode and records Clinical/Legal exports in an audit trail. MEM-F2 sets separate retention rules for meetings, lectures and confidential sessions, and MEM-N2 requires removal from active storage and search immediately and from backups within 30 days after deletion. MEM-N1 prohibits provider training on conversations and restricts Canadian owners' storage and processing to Canada; PROC-F3 adds explicit permission for confidential cloud processing. S.4.5 acknowledges that exported copies must be removed separately. These controls reduce secondary use and unnecessary retention, although the appropriateness of the stated retention periods must be reviewed for each applicable setting.
+
 ==== Accuracy
-// How are errors in transcripts and summaries corrected?
+
+Incorrect speaker attribution or an inaccurate summary can misrepresent a participant's personal information. PROC-F1 flags uncertain transcript passages, PROC-F2 links summary points to source passages, and PROC-N2 requires highlighted decisions, action items and questions to reflect the conversation. MEM-F1 lets the owner correct speaker names, transcripts and summaries; RET-F1 to RET-F4 use corrected material, identify uncertainty and expose supporting evidence. S.6 proposes tests comparing summaries against known conversations. This approach supports correction and verification rather than assuming generated content is always accurate.
+
 ==== Safeguards
-// What controls protect information, including offline data?
+
+Doty handles information ranging from ordinary meeting notes to confidential clinical and legal conversations. REC-F3 and MEM-N1 provide for encryption of local recordings and stored and transmitted Doty Items, AUT-N1 checks the validity of recording authorizations, and RET-N1 restricts retrieval to the signed-in owner's records. P.5 also describes protected keys and authenticated transfers. PROC-F3 limits external processing of sensitive captures and PROC-N1 restricts Canadian cloud processing to Canadian data centres. S.6 includes proposed security checks for invalid authorizations, unauthorized retrieval and exposure during storage or transfer. These are planned safeguards, not evidence of completed security testing.
+
 ==== Openness
-// What information about privacy practices is accessible?
+
+The mode and jurisdiction selection, consent preparation process and recording indicator help communicate how Doty operates (AUT-F1 to AUT-F3 and REC-F2). The mode-specific retention and processing rules in MEM-F2 and PROC-F3 also make it possible to explain how information is handled differently in each setting. However, the current requirements do not explicitly define a publicly accessible privacy policy describing the organization's practices, third-party processing, individual rights and the privacy contact. This remains a gap in demonstrating openness under PIPEDA.
+
 ==== Individual Access
-// How can an individual access and challenge their information?
+
+Owners can retrieve their own records, inspect supporting transcript passages, correct inaccurate information and export material when permitted (MEM-F1 and RET-F1 to RET-F4). Recorded participants who do not own a device can request deletion of their contributions through the owner, as described in S.4.5; MEM-F2 provides a deletion receipt. These functions support access and correction in part. The current design does not explicitly describe a complete access-request procedure for non-owner participants to obtain their personal information or learn how it was used or disclosed. This is a remaining compliance gap, distinct from the existing deletion process.
+
 ==== Challenging Compliance
-// How can complaints be raised and resolved?
+
+The consent records, withdrawal timestamps, Clinical/Legal export audit records and deletion receipts specified in AUT-F3, AUT-F4, MEM-F1 and MEM-F2 can provide evidence when a participant disputes how their information was handled. G.7 recognizes recorded participants as direct stakeholders, and P.1 identifies privacy and legal specialists who could review those concerns. The current specification does not explicitly define a complaint channel, investigation process or escalation procedure to an accountable privacy contact. These organizational arrangements remain to be confirmed before full compliance can be demonstrated.
 
 === Security Property Assessment
 
 ==== Integrity
-// Write one paragraph explaining integrity mechanisms, threats and evidence; link to existing requirements.
+
+Integrity concerns protecting the accuracy and completeness of information against unauthorized modification, corruption and misleading processing. AUT-F4 and AUT-N1 protect recording authorizations through signatures and validity checks, while P.5 describes authenticated transfers and protected keys. REC-F4 retains a recording on the device until receipt is acknowledged, reducing the risk of losing the original during transfer. PROC-F1, PROC-F2, MEM-F1 and RET-F2 to RET-F4 support information integrity through uncertainty flags, source-linked summaries, owner corrections and evidence-based answers; RET-N1 restricts access and MEM-N2 prevents deleted information from reappearing through the search index. The S.6 tests for altered authorizations, accurate summaries, cross-account access and deletion provide proposed evidence for these controls. Encryption alone does not establish integrity, and authenticated storage and verification of transferred content remain important technical details to confirm during implementation.
 
 ==== Availability
-// Write one paragraph explaining availability mechanisms, failure recovery and evidence; link to existing requirements.
+
+Availability means that authorized users can capture and retrieve information when needed, without bypassing privacy restrictions to keep the service running. REC-F3 allows encrypted recording without internet access, REC-F4 preserves captures until the paired app acknowledges receipt, and REC-N1 specifies at least ten hours of continuous recording per charge. P.5 describes recovery from interrupted transfers, and RET-N2 provides a measurable retrieval performance target of 95 percent of questions answered within five seconds for up to 500 items. S.6 proposes testing interrupted transfers, battery endurance and processing outages; when an approved Canadian processing service is unavailable, the capture waits rather than being processed in an unapproved region. Backup restoration must also respect MEM-N2 so deleted content does not return. The specification does not yet define an overall uptime target or recovery-time and recovery-point objectives, so service-wide availability cannot be guaranteed from these requirements alone.
+
+*Reference:* Office of the Privacy Commissioner of Canada, https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/[PIPEDA fair information principles].
