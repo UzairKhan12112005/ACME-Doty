@@ -5,4 +5,3 @@
 * *Improved Accessibility and Retrieval of Information:* By transforming recorded conversations into searchable transcripts and AI-generated summaries, Doty could change how individuals organize, retrieve, and review important information from previous interactions. Students could revisit lecture explanations more efficiently, while professionals could more easily locate decisions, assigned responsibilities, and deadlines discussed during earlier meetings.
 * *Increased Awareness of Recording and Consent:* Doty's recording authorization process could encourage greater awareness of privacy and consent among participants in workplaces, educational institutions, and confidential professional environments. This may lead to more transparent recording practices by encouraging participants to understand when conversations are being recorded and ensuring that applicable authorization requirements are addressed before recording begins.
 
-{emptysec}
