@@ -1,3 +1,4 @@
+[#s2,reftext=S.2]
 === (S.2) Functionality
 
 The functional and non-functional requirements below are organized by the five business components identified in S.1. Each requirement traces back to the functionality overview in G.4 (F1 to F5, N1 and N2). Transcription and summarization are placed under Processing (S.2.5), while Memory (S.2.3) handles the resulting Doty Items, corrections, retention, and deletion.
