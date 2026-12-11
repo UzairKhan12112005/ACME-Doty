@@ -154,4 +154,3 @@ English
 
 |===
 
-{emptysec}
