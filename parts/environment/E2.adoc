@@ -10,4 +10,3 @@ ACME Doty interacts with the following components outside its system boundary:
 * *Regional Hosting and Storage Infrastructure:* External hosting and network services support secure processing, synchronization, and storage of Doty Items. These services must support the Canadian data-residency and confidentiality commitments specified by HammerCorp.
 * *Recording Policies and Legal Guidance:* Applicable laws, institutional rules, and guidance from qualified legal professionals supply the jurisdiction- and mode-dependent consent rules that the app uses to decide whether recording can proceed.
 
-{emptysec}
