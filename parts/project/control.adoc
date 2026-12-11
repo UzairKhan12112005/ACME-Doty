@@ -6,11 +6,11 @@
 |===
 |Section | Version | Lead | Delivered | Reviewer | Approved
 
-| **<<p1>>** | | | | |
-| **<<p2>>** | | | | |
-| **<<p3>>** | | | | |
-| **<<p4>>** | | | | |
-| **<<p5>>** | | | | |
-| **<<p6>>** | | | | |
-| **<<p7>>** | | | | |
+| **<<p1>>** | V3 | Uzair Khan | December 10, 2026 | | December 10, 2026
+| **<<p2>>** | V3 | Uzair Khan | December 10, 2026 | | December 10, 2026
+| **<<p3>>** | V3 | Uzair Khan | December 10, 2026 | | December 10, 2026
+| **<<p4>>** | V3 | Uzair Khan | December 10, 2026 | | December 10, 2026
+| **<<p5>>** | V3 | Uzair Khan | December 10, 2026 | | December 10, 2026
+| **<<p6>>** | V3 | Uzair Khan | December 10, 2026 | | December 10, 2026
+| **<<p7>>** | V3 | Uzair Khan | December 10, 2026 | | December 10, 2026
 |===
