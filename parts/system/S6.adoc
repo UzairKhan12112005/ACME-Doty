@@ -1,11 +1,11 @@
 [#s6,reftext=S.6]
 === (S.6) Verification and acceptance criteria
 
-=== S.6.1 Verification and validation of functional requirements
+==== S.6.1 Verification and validation of functional requirements
 
 Unit testing will check each of the five components in S.2 independently, including consent rules and authorization, recording states and encrypted storage, transcription and summary generation, corrections and deletion, and grounded retrieval. Integration testing will verify the interfaces in S.3 by following a capture from the app and device through Processing, Memory and Retrieval, including invalid authorizations, interrupted transfers, provider outages and withdrawal of consent. User acceptance testing (UAT) will involve owners and recorded participants carrying out the scenarios in S.4, with office workers participating in the Ontario Meeting-mode pilot and students, professors and confidential practitioners evaluating the later modes. QA will record the expected and actual results, correct failures and repeat affected tests before HammerCorp accepts the relevant release; no Must Have requirement within its scope may fail.
 
-=== S.6.2 Fit criteria for non-functional requirements
+==== S.6.2 Fit criteria for non-functional requirements
 
 The following criteria define how each non-functional requirement in S.2 will be measured. The thresholds already specified in S.2 are retained. The number of test runs and test datasets below are proposed for verification and can be reviewed with HammerCorp before testing.
 
@@ -29,11 +29,11 @@ The following criteria define how each non-functional requirement in S.2 will be
 
 *Summary accuracy [PROC-N2]:* Prepare a set of 20 authorized test conversations with known decisions, action items, and open questions. Two reviewers will compare each highlighted item in the generated summary with its supporting transcript passage and audio, resolving any disagreement before marking the result. Every highlighted action item, decision, and question must accurately reflect the source; no invented commitment, incorrect attribution, or unsupported decision is acceptable. PROC-F2 tests will also check that the expected categories and links are present.
 
-=== S.6.3 Test case proposal
+==== S.6.3 Test case proposal
 
 The following five proposed tests focus on S.4.1, Prepare a Clinical/Legal capture session (UC1). This scenario is selected because recording a confidential conversation without the required consent is identified in S.4.1 as the most serious mistake Doty could make. It exercises the app’s authorization logic and the device’s independent check together. Clinical/Legal mode is outside the initial Ontario pilot in S.5, so these tests are intended for the full product before this mode is enabled.
 
-==== T1 – Valid Clinical/Legal authorization
+===== T1 – Valid Clinical/Legal authorization
 
 *Objective:* Verify the main success scenario, including explicit consent and a signed authorization.
 
@@ -41,7 +41,7 @@ The following five proposed tests focus on S.4.1, Prepare a Clinical/Legal captu
 
 *Expected result:* The app stores the required consent records before issuing a signed authorization valid for 30 minutes. The device shows that it is ready and starts recording only with that valid authorization.
 
-==== T2 – Manual jurisdiction and missing rule
+===== T2 – Manual jurisdiction and missing rule
 
 *Objective:* Verify that location failure does not bypass the reviewed consent rule (secondary scenarios 3a and 3b).
 
@@ -49,7 +49,7 @@ The following five proposed tests focus on S.4.1, Prepare a Clinical/Legal captu
 
 *Expected result:* Manual confirmation is accepted when a reviewed rule exists. Without a reviewed rule, the app explains the refusal, issues no authorization, and the device records nothing.
 
-==== T3 – Alternative consent method
+===== T3 – Alternative consent method
 
 *Objective:* Verify that a participant without a phone can provide explicit consent (secondary scenario 5a).
 
@@ -57,7 +57,7 @@ The following five proposed tests focus on S.4.1, Prepare a Clinical/Legal captu
 
 *Expected result:* The app saves the verbal consent statement with its time. A signed authorization is issued only after every required consent record exists.
 
-==== T4 – Refusal or incomplete consent
+===== T4 – Refusal or incomplete consent
 
 *Objective:* Verify that Clinical/Legal recording cannot begin without the required confirmations and explicit consent (secondary scenario 5b).
 
@@ -65,7 +65,7 @@ The following five proposed tests focus on S.4.1, Prepare a Clinical/Legal captu
 
 *Expected result:* Neither session receives an authorization. The device displays its refusal pattern and stores no audio.
 
-==== T5 – Expired or invalid authorization
+===== T5 – Expired or invalid authorization
 
 *Objective:* Verify the device’s security check, including secondary scenario 6a.
 
@@ -73,7 +73,7 @@ The following five proposed tests focus on S.4.1, Prepare a Clinical/Legal captu
 
 *Expected result:* Each invalid authorization is rejected and no audio is captured. After a fresh valid authorization is issued, the device can start recording.
 
-=== S.6.4 Traceability matrix for scenario S.4.1
+==== S.6.4 Traceability matrix for scenario S.4.1
 
 The matrix below connects the five tests in S.6.3 to the requirements defined in S.2. A requirement is linked only where the corresponding test directly checks its behavior. All five tests must pass before the Clinical/Legal authorization scenario is accepted.
 
@@ -106,4 +106,3 @@ The matrix below connects the five tests in S.6.3 to the requirements defined in
 |===
 
 The matrix covers AUT-F1 to AUT-F4, AUT-N1 and REC-F1, which are the requirements identified for S.4.1. AUT-N2 applies specifically to Meeting-mode preparation and is therefore measured separately in S.6.2. The consent-withdrawal part of AUT-F4 is covered by S.4.2 rather than by these pre-capture tests.
-
