@@ -1,3 +1,4 @@
+[#p5,reftext=P.5]
 === (P.5) Required technology elements
 
 * *Embedded Capture and Local Communication:* Doty needs a microphone, low-power processor, non-volatile storage, battery, button, status light, and short-range device-to-phone communication such as Bluetooth Low Energy. Firmware verifies signed authorizations, protects encryption keys, reflects the actual recording state, and supports authenticated, encrypted transfers that recover from interruptions.
