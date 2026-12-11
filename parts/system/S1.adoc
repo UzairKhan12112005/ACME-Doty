@@ -1,3 +1,4 @@
+[#s1,reftext=S.1]
 === (S.1) Components
 
 [cols="1,3,3",options="header"]
